@@ -1,0 +1,4133 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLOWERS FOR SOMEONE</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #1a0912;
+      overflow: hidden;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+    }
+
+    /* Tiap halaman adalah satu iframe yang memenuhi layar */
+    .pg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      opacity: 0;
+      transform: translate3d(var(--dx, 0), 0, 0) scale(1.03);
+      transition:
+        opacity 1.1s ease,
+        transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+
+    /* Halaman baru: memudar masuk */
+    .pg.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Halaman lama: mengecil pelan di belakang */
+    .pg.out {
+      transform: translate3d(calc(var(--dx, 0) * -1), 0, 0) scale(0.97);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pg { transition-duration: .01s; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="stage"></div>
+
+
+  <!--
+    CARA BACA FILE INI
+    1. Bagian paling bawah (script "PENGATUR HALAMAN") mengatur perpindahan halaman.
+    2. Lima blok di bawah ini adalah isi lima halaman (HTML + CSS + JS masing-masing).
+       Teks yang bisa kamu ganti ada di sini:
+         - Halaman 1 : cari  I Have Something
+         - Halaman 2 : cari  TITLE =  /  WISH =
+         - Halaman 3 : cari  I LOVE U
+         - Halaman 4 : cari  EDIT DI SINI  (semua teks kuis: INTRO, QUESTIONS, ENDING)
+         - Halaman 5 : hanya gambar hati; link Spotify ada di tombol "Putar Lagu" (atribut href)
+    3. Penulisan "<\/script" dan "<\!--" di dalam blok itu memang disengaja, jangan diubah.
+  -->
+
+  <!-- =====================================================================
+       HALAMAN 1 - "I Have Something" (tombol Open)
+       ===================================================================== -->
+  <script type="text/plain" id="page1">
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *,
+    *::after,
+    *::before {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-color: #1a0912;
+    }
+
+    .night {
+      position: fixed;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 100%;
+      filter: blur(0.1vmin);
+      background-image:
+        radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+        radial-gradient(ellipse at bottom, var(--dark-color), rgba(255, 150, 195, 0.28)),
+        repeating-linear-gradient(
+          220deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          189deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          148deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        linear-gradient(90deg, rgb(255, 214, 230), rgb(250, 178, 208));
+    }
+
+    .title {
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: #ffe3ee;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      text-shadow: 0 0 20px #ff7eb3;
+      letter-spacing: 0px;
+    }
+
+    @media (min-width: 500px) {
+      .title {
+        letter-spacing: 20px;
+      }
+    }
+
+    @keyframes typing {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Terapkan animasi dengan delay */
+    .title .w {
+      display: inline-flex;
+      gap: 0.5rem;
+    }
+
+    .title .l {
+      opacity: 0;
+      animation: typing 1s ease forwards;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .btn {
+      border: none;
+      width: 15em;
+      height: 5em;
+      border-radius: 3em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: #2b1020;
+      cursor: pointer;
+      transition: all 450ms ease-in-out;
+    }
+
+    .sparkle {
+      fill: #f2b5cf;
+      transition: all 800ms ease;
+    }
+
+    .text {
+      font-weight: 600;
+      color: #f2b5cf;
+      font-size: medium;
+    }
+
+    .btn:hover {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      box-shadow:
+        inset 0px 1px 0px 0px rgba(255, 255, 255, 0.4),
+        inset 0px -4px 0px 0px rgba(0, 0, 0, 0.2),
+        0px 0px 0px 4px rgba(255, 255, 255, 0.2),
+        0px 0px 180px 0px #ff7eb3;
+      transform: translateY(-2px);
+    }
+
+    .btn:hover .text {
+      color: white;
+    }
+
+    .btn:hover .sparkle {
+      fill: white;
+      transform: scale(1.2);
+    }
+  </style>
+
+  <\!-- Document Title -->
+  <title>FLOWERS FOR SOMEONE</title>
+</head>
+
+<body>
+  <\!-- Background -->
+  <div class="night"></div>
+
+  <\!-- Title -->
+  <h1 class="title"></h1>
+
+  <\!-- Button -->
+  <div style="position: absolute; top: 60vh; width: 100%; display: flex; justify-content: center;">
+    <a href="#" class="btn"
+       onclick="parent.postMessage('next', '*'); return false;">
+      <svg height="24" width="24" fill="#FFFFFF" viewBox="0 0 24 24"
+        data-name="Layer 1" id="Layer_1" class="sparkle">
+        <path
+          d="M10,21.236,6.755,14.745.264,11.5,6.755,8.255,10,1.764l3.245,6.491
+            L19.736,11.5l-6.491,3.245ZM18,21l1.5,3L21,21l3-1.5L21,18l-1.5-3L18,18
+            l-3,1.5ZM19.333,4.667,20.5,7l1.167-2.333
+            L24,3.5,21.667,2.333,20.5,0,19.333,2.333,17,3.5Z">
+        </path>
+      </svg>
+
+      <span class="text">Open</span>
+    </a>
+  </div>
+
+  <script>
+    const title = document.querySelector('.title')
+    title.setAttribute('aria-label', 'I Have Something')
+    const words = 'I Have Something'.split(' ')
+
+    // Tiap kata dibungkus supaya tidak terpotong di tengah kata pada layar sempit
+    title.style.display = 'flex'
+    title.style.flexWrap = 'wrap'
+    title.style.justifyContent = 'center'
+    title.style.gap = '0.6rem 2rem'
+
+    words.forEach((word) => {
+      const w = document.createElement('span')
+      w.className = 'w'
+      word.split('').forEach((ch) => {
+        const l = document.createElement('span')
+        l.className = 'l'
+        l.textContent = ch
+        l.style.animationDelay = (Math.random() * 3).toFixed(2) + 's'
+        w.appendChild(l)
+      })
+      title.appendChild(w)
+    })
+  <\/script>
+</body>
+
+</html>
+  </script>
+
+  <!-- =====================================================================
+       HALAMAN 2 - Ucapan ulang tahun + kue
+       ===================================================================== -->
+  <script type="text/plain" id="page2">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *,
+    *::after,
+    *::before {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-color: #1a0912;
+      --rose: #ff9ec6;
+      --rose-soft: #ffc2da;
+      --rose-pale: #ffe3ee;
+      --glow: #ff7eb3;
+      --u: clamp(4.6px, 1.3vmin, 10px);
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--dark-color);
+      color: var(--rose-pale);
+      font-family: 'Courier New', Courier, monospace;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .night {
+      position: fixed;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 100%;
+      filter: blur(0.1vmin);
+      background-image:
+        radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+        radial-gradient(ellipse at bottom, var(--dark-color), rgba(255, 150, 195, 0.28)),
+        repeating-linear-gradient(
+          220deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          189deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          148deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        linear-gradient(90deg, rgb(255, 214, 230), rgb(250, 178, 208));
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: calc(2 * var(--u));
+      padding: calc(4 * var(--u)) 6vw calc(6 * var(--u));
+    }
+
+    /* ---------- teks ucapan ---------- */
+    .greet {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .1em .7em;
+      text-align: center;
+      font-size: clamp(22px, calc(5.2 * var(--u)), 58px);
+      letter-spacing: .1em;
+      text-shadow: 0 0 20px var(--glow);
+      color: var(--rose-pale);
+    }
+
+    .greet .w {
+      display: inline-flex;
+    }
+
+    .greet .l {
+      opacity: 0;
+      animation: typing 1s ease forwards;
+      animation-delay: var(--d);
+    }
+
+    .name {
+      font-size: clamp(14px, calc(3 * var(--u)), 30px);
+      color: var(--rose-soft);
+      letter-spacing: .2em;
+      text-shadow: 0 0 14px var(--glow);
+      opacity: 0;
+      animation: fadeup 1.2s ease 2.6s forwards;
+    }
+
+    .wish {
+      width: min(100%, 42em);
+      max-width: 42em;
+      text-align: left;
+      white-space: pre-line;
+      line-height: 1.8;
+      font-size: clamp(14px, calc(2.1 * var(--u)), 17px);
+      color: #ffd6e7;
+      text-shadow: 0 0 10px rgba(255, 126, 179, .35);
+      opacity: 0;
+      animation: fadeup 1.2s ease 3.2s forwards;
+    }
+
+    @keyframes typing {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeup {
+      from {
+        opacity: 0;
+        transform: translateY(calc(2 * var(--u)));
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ---------- kue ---------- */
+    .cake-wrap {
+      margin-top: calc(2 * var(--u));
+      animation: rise 1.6s cubic-bezier(.22, 1, .36, 1) .9s both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(calc(7 * var(--u))) scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .cake {
+      position: relative;
+      width: calc(44 * var(--u));
+      height: calc(40 * var(--u));
+    }
+
+    .plate {
+      position: absolute;
+      left: calc(-6 * var(--u));
+      bottom: 0;
+      width: calc(56 * var(--u));
+      height: calc(6.5 * var(--u));
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 30%, #ffeaf2, #f6aac8 70%, #e98ab2);
+      box-shadow:
+        0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, .5),
+        0 0 calc(6 * var(--u)) rgba(255, 126, 179, .25);
+    }
+
+    .tier {
+      position: absolute;
+      z-index: 1;
+      background: linear-gradient(180deg, #ffb3d1, #ff8fbb);
+      box-shadow:
+        inset calc(-2 * var(--u)) 0 calc(3 * var(--u)) rgba(120, 20, 60, .18),
+        inset calc(2 * var(--u)) 0 calc(3 * var(--u)) rgba(255, 255, 255, .28);
+    }
+
+    .tier--bottom {
+      left: 0;
+      bottom: calc(2.6 * var(--u));
+      width: calc(44 * var(--u));
+      height: calc(15 * var(--u));
+      border-radius:
+        calc(2.6 * var(--u)) calc(2.6 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u));
+    }
+
+    .tier--top {
+      left: calc(7 * var(--u));
+      bottom: calc(17.6 * var(--u));
+      width: calc(30 * var(--u));
+      height: calc(12 * var(--u));
+      border-radius:
+        calc(2.4 * var(--u)) calc(2.4 * var(--u)) calc(2.4 * var(--u)) calc(2.4 * var(--u));
+      background: linear-gradient(180deg, #ffc2da, #ff9ec6);
+    }
+
+    .frost {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: calc(4 * var(--u));
+      background: #fff1f7;
+      border-radius: calc(2.6 * var(--u)) calc(2.6 * var(--u)) 0 0;
+      z-index: 2;
+    }
+
+    .frost::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% - 1px);
+      height: calc(3.6 * var(--u));
+      background:
+        radial-gradient(
+          calc(1.5 * var(--u)) calc(3.4 * var(--u)) at 50% 0,
+          #fff1f7 97%,
+          transparent 100%) 0 0/calc(6.2 * var(--u)
+        ) 100% repeat-x,
+        radial-gradient(
+          calc(1.1 * var(--u)) calc(2.1 * var(--u)) at 50% 0,
+          #fff1f7 97%,
+          transparent 100%) calc(3.1 * var(--u)) 0/calc(6.2 * var(--u)
+        ) 100% repeat-x;
+    }
+
+    .pearls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(.7 * var(--u));
+      height: calc(2.4 * var(--u));
+      background:
+        radial-gradient(
+          circle,
+          #fff6fa 0 calc(.8 * var(--u)),
+          transparent calc(.8 * var(--u) + .6px)) center/calc(2.9 * var(--u)
+        ) 100% repeat-x;
+      opacity: .95;
+    }
+
+    .blossom {
+      position: absolute;
+      width: calc(5 * var(--u));
+      height: calc(5 * var(--u));
+      z-index: 3;
+    }
+
+    .blossom i {
+      position: absolute;
+      left: calc(50% - 1.15 * var(--u));
+      top: calc(50% - 2.7 * var(--u));
+      width: calc(2.3 * var(--u));
+      height: calc(2.7 * var(--u));
+      border-radius: 50% 50% 50% 50%/65% 65% 35% 35%;
+      transform-origin: 50% 100%;
+      transform: rotate(var(--r));
+      background: radial-gradient(circle at 50% 100%, #ff6fa5, #ffc2da 55%, #fff0f6);
+    }
+
+    .blossom::after {
+      content: "";
+      position: absolute;
+      left: calc(50% - .5 * var(--u));
+      top: calc(50% - .5 * var(--u));
+      width: calc(1 * var(--u));
+      height: calc(1 * var(--u));
+      border-radius: 50%;
+      background: #ff4f8b;
+      box-shadow: 0 0 calc(.8 * var(--u)) rgba(255, 79, 139, .8);
+    }
+
+    /* ---------- lilin ---------- */
+    .candle {
+      position: absolute;
+      bottom: calc(29.2 * var(--u));
+      width: calc(1.8 * var(--u));
+      height: calc(7 * var(--u));
+      border-radius: calc(.4 * var(--u));
+      z-index: 1;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #fff 0 calc(1 * var(--u)),
+          #ff9ec6 calc(1 * var(--u)) calc(2 * var(--u))
+        );
+    }
+
+    .candle::before {
+      content: "";
+      position: absolute;
+      left: calc(50% - .1 * var(--u));
+      top: calc(-1 * var(--u));
+      width: calc(.2 * var(--u));
+      height: calc(1 * var(--u));
+      background: #5a2540;
+    }
+
+    .candle--1 {
+      left: calc(13.1 * var(--u));
+    }
+
+    .candle--2 {
+      left: calc(21.1 * var(--u));
+    }
+
+    .candle--3 {
+      left: calc(29.1 * var(--u));
+    }
+
+    .flame {
+      position: absolute;
+      left: calc(50% - 1.1 * var(--u));
+      top: calc(-4.4 * var(--u));
+      width: calc(2.2 * var(--u));
+      height: calc(3.6 * var(--u));
+      border-radius: 50% 50% 50% 50%/72% 72% 32% 32%;
+      transform-origin: 50% 100%;
+      background:
+        radial-gradient(ellipse at 50% 72%, #fffbe3 0 24%, #ffd77a 50%, rgba(255, 140, 90, 0) 74%);
+      box-shadow:
+        0 0 calc(3 * var(--u)) calc(1.2 * var(--u)) rgba(255, 196, 120, .55),
+        0 0 calc(8 * var(--u)) calc(3 * var(--u)) rgba(255, 126, 179, .28);
+      animation: flick .35s ease-in-out infinite alternate;
+    }
+
+    .candle--2 .flame {
+      animation-delay: -.12s;
+      animation-duration: .42s;
+    }
+
+    .candle--3 .flame {
+      animation-delay: -.24s;
+      animation-duration: .31s;
+    }
+
+    @keyframes flick {
+      0% {
+        transform: scale(1, 1) rotate(-2deg);
+      }
+      50% {
+        transform: scale(.92, 1.08) rotate(1deg);
+      }
+      100% {
+        transform: scale(1.05, .94) rotate(2.5deg);
+      }
+    }
+
+    /* ---------- tombol ---------- */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: calc(2.4 * var(--u));
+      margin-top: calc(2.4 * var(--u));
+      opacity: 0;
+      animation: fadeup 1.2s ease 4s forwards;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .btn {
+      border: none;
+      min-width: 11.5em;
+      height: 3.8em;
+      padding: 0 1.6em;
+      border-radius: 3em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: #2b1020;
+      cursor: pointer;
+      transition: all 450ms ease-in-out;
+      font-family: inherit;
+      font-size: clamp(13px, calc(2.2 * var(--u)), 17px);
+    }
+
+    .sparkle {
+      fill: #f2b5cf;
+      transition: all 800ms ease;
+    }
+
+    .text {
+      font-weight: 600;
+      color: #f2b5cf;
+    }
+
+    .btn:hover {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, .4),
+        inset 0 -4px 0 0 rgba(0, 0, 0, .2),
+        0 0 0 4px rgba(255, 255, 255, .2),
+        0 0 180px 0 #ff7eb3;
+      transform: translateY(-2px);
+    }
+
+    .btn:hover .text {
+      color: #fff;
+    }
+
+    .btn:hover .sparkle {
+      fill: #fff;
+      transform: scale(1.2);
+    }
+
+    .btn--ghost {
+      min-width: 0;
+      background: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 194, 218, .45);
+    }
+
+    /* ---------- kelopak jatuh ---------- */
+    .petals {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -6vh;
+      left: var(--l);
+      width: var(--s);
+      height: calc(var(--s) * .8);
+      opacity: .85;
+      will-change: transform;
+      background: linear-gradient(135deg, #ffe9f2, #ff9ec6);
+      border-radius: 150% 0 150% 0;
+      animation: fall var(--t) linear var(--d) infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -6vh, 0) rotate(0);
+      }
+      100% {
+        transform: translate3d(var(--x), 112vh, 0) rotate(var(--r));
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .petal {
+        animation-duration: 60s;
+      }
+    }
+  </style>
+  <title>SELAMAT ULANG TAHUN</title>
+</head>
+<body>
+  <div class="night"></div>
+  <div class="petals"></div>
+
+  <div class="stage">
+    <h1 class="greet"></h1>
+    <p class="name"></p>
+
+    <div class="cake-wrap">
+      <div class="cake">
+        <div class="candle candle--1"><i class="flame"></i></div>
+        <div class="candle candle--2"><i class="flame"></i></div>
+        <div class="candle candle--3"><i class="flame"></i></div>
+        <div class="tier tier--top"><div class="frost"></div></div>
+        <div class="tier tier--bottom"><div class="frost"></div><div class="pearls"></div></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+
+    <p class="wish"></p>
+
+    <div class="actions">
+      <a href="#" class="btn btn--ghost"
+         onclick="parent.postMessage('prev', '*'); return false;">
+        <span class="text">Kembali</span>
+      </a>
+      <a href="#" class="btn"
+         onclick="parent.postMessage('next', '*'); return false;">
+        <svg height="24" width="24" fill="#FFFFFF" viewBox="0 0 24 24" class="sparkle">
+          <path
+            d="M10,21.236,6.755,14.745.264,11.5,6.755,8.255,10,1.764l3.245,6.491
+            L19.736,11.5l-6.491,3.245ZM18,21l1.5,3L21,21l3-1.5L21,18l-1.5-3L18,18
+            l-3,1.5ZM19.333,4.667,20.5,7l1.167-2.333
+            L24,3.5,21.667,2.333,20.5,0,19.333,2.333,17,3.5Z">
+          </path>
+        </svg>
+        <span class="text">Lanjut</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ====== UBAH DI SINI ======
+    const TITLE = 'Selamat Ulang Tahun sayanggg'
+    const WISH = `Lucu kalau mengingat awal mula aku tertarik sama kamu. Salah satu hal yang masih kuingat justru rambutmu yang dulu agak cokelat jingga. Awalnya mungkin cuma karena ada sesuatu yang berbeda dari dirimu.
+
+Tapi ada satu hal yang sampai sekarang masih kuingat dari masa-masa kita mulai saling mengenal.
+
+Waktu itu kita sedang bercerita tentang masa kecil. Aku akhirnya bercerita tentang bagaimana dulu aku merasa harus menjadi anak pertama yang bisa membanggakan orang tua dan adikku. Sampai-sampai, banyak hal yang seharusnya bisa kunikmati waktu kecil dan remaja malah kulewatkan. Bahkan ketika SMA, ada banyak momen yang sebenarnya bisa kuikuti, tapi rasanya aku sudah tidak punya semangat untuk itu.
+
+Entah bagaimana, dari cara kamu merespons ceritaku, aku jadi ikut menceritakannya dengan perasaan. Aku bahkan sampai menangis waktu itu.
+
+Sejujurnya, aku baru tahu kalau bercerita seperti itu bisa terasa begitu menenangkan. Selama ini aku lebih terbiasa menjelaskan sesuatu dengan logika, bukan mengungkapkan bagaimana rasanya. Dan ternyata, ada sesuatu yang berbeda ketika aku bisa melakukan itu denganmu.
+
+Sampai sekarang, aku belum menemukan rasa nyaman yang sama ketika bercerita dengan orang lain. Dan aku berharap, ke depannya kita masih punya banyak cerita untuk dibagikan, termasuk cerita-cerita yang belum pernah kita ceritakan sebelumnya.
+
+Ada satu hal lagi yang aku kagumi darimu. Aku tahu kamu juga punya banyak hal yang harus kamu hadapi. Sebagai anak tunggal, ada banyak ekspektasi yang harus kamu tanggung, dan aku melihat bagaimana kamu berusaha tetap kuat menghadapi semuanya.
+
+Terkadang aku merasa kamu terlalu sibuk memikirkan apa yang harus kamu lakukan dan apa yang diharapkan orang lain darimu, sampai lupa kalau dirimu sendiri juga perlu diperhatikan. Kamu juga boleh merasa lelah, boleh memikirkan apa yang kamu inginkan, dan tidak harus selalu mendahulukan semuanya selain dirimu sendiri.
+
+Aku harap di umurmu yang sekarang, kamu juga bisa memberi dirimu sendiri perhatian yang selama ini mungkin lebih sering kamu berikan kepada orang lain.
+
+Selamat ulang tahun, sayang. Semoga di umur yang baru ini, ada lebih banyak hal baik yang datang kepadamu. Jangan lupa bahagia, jangan terlalu keras sama diri sendiri, dan jangan lupa kalau kamu juga pantas mendapatkan hal-hal baik yang selama ini kamu usahakan.`
+    // Isi NAMA untuk menampilkan namanya di bawah judul (kosongkan kalau tidak mau)
+    const NAMA = ''
+    // Isi PERSONAL dengan 1-2 kalimat khusus (kenangan / hal kecil tentangnya).
+    // Akan ditambahkan di akhir ucapan. Kosongkan kalau tidak mau.
+    const PERSONAL = ''
+    // ==========================
+
+    const greet = document.querySelector('.greet')
+    greet.setAttribute('aria-label', TITLE)
+    TITLE.split(' ').forEach((word) => {
+      const w = document.createElement('span')
+      w.className = 'w'
+      word.split('').forEach((ch) => {
+        const l = document.createElement('span')
+        l.className = 'l'
+        l.textContent = ch
+        l.style.setProperty('--d', (Math.random() * 2.2).toFixed(2) + 's')
+        w.appendChild(l)
+      })
+      greet.appendChild(w)
+    })
+
+    document.querySelector('.wish').textContent = WISH + (PERSONAL ? ' ' + PERSONAL : '')
+    const nameEl = document.querySelector('.name')
+    if (NAMA) nameEl.textContent = NAMA; else nameEl.remove()
+
+    // bunga sakura hias di kue
+    const blossoms = [
+      ['bottom', 6, 5.2], ['bottom', 19.5, 6], ['bottom', 33, 5.2],
+      ['top', 11.5, 3.2], ['top', 23.3, 3.2]
+    ]
+    blossoms.forEach(([tier, x, y]) => {
+      const host = document.querySelector('.tier--' + tier)
+      const b = document.createElement('div')
+      b.className = 'blossom'
+      b.style.left = `calc(${x} * var(--u))`
+      b.style.bottom = `calc(${y} * var(--u))`
+      for (let i = 0; i < 5; i++) {
+        const p = document.createElement('i')
+        p.style.setProperty('--r', i * 72 + 'deg')
+        b.appendChild(p)
+      }
+      host.appendChild(b)
+    })
+
+    // kelopak jatuh
+    const petals = document.querySelector('.petals')
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('span')
+      p.className = 'petal'
+      p.style.setProperty('--l', (Math.random() * 100).toFixed(1) + 'vw')
+      p.style.setProperty('--s', (8 + Math.random() * 10).toFixed(1) + 'px')
+      p.style.setProperty('--t', (9 + Math.random() * 8).toFixed(1) + 's')
+      p.style.setProperty('--d', (-Math.random() * 14).toFixed(1) + 's')
+      p.style.setProperty('--x', ((Math.random() - 0.5) * 30).toFixed(1) + 'vw')
+      p.style.setProperty('--r', (360 + Math.random() * 540).toFixed(0) + 'deg')
+      petals.appendChild(p)
+    }
+  <\/script>
+</body>
+</html>
+
+  </script>
+
+  <!-- =====================================================================
+       HALAMAN 3 - Bunga sakura "I LOVE U"
+       ===================================================================== -->
+  <script type="text/plain" id="page3">
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *,
+    *::after,
+    *::before {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-color: #1a0912;
+    }
+
+    .title {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      margin-top: 50px;
+      top: 0;
+      left: 0;
+      color: #ffe3ee;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: clamp(34px, 11vw, 70px);
+      text-shadow: 0px 0px 20px #ff7eb3;
+    }
+
+    body {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--dark-color);
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    .night {
+      position: fixed;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 100%;
+      filter: blur(0.1vmin);
+      background-image:
+        radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+        radial-gradient(ellipse at bottom, var(--dark-color), rgba(255, 150, 195, 0.28)),
+        repeating-linear-gradient(
+          220deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          189deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          148deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        linear-gradient(90deg, rgb(255, 214, 230), rgb(250, 178, 208));
+    }
+
+    .flowers {
+      position: relative;
+      transform: scale(0.9);
+    }
+
+    .flower {
+      position: absolute;
+      bottom: 10vmin;
+      transform-origin: bottom center;
+      z-index: 10;
+      --fl-speed: 0.8s;
+    }
+
+    .flower--1 {
+      animation: moving-flower-1 4s linear infinite;
+    }
+
+    .flower--1 .flower__line {
+      height: 70vmin;
+      animation-delay: 0.3s;
+    }
+
+    .flower--1 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 1.6s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--2 {
+      animation: blooming-leaf-right var(--fl-speed) 1.4s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--3 {
+      animation: blooming-leaf-left var(--fl-speed) 1.2s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 1s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--5 {
+      animation: blooming-leaf-right var(--fl-speed) 1.8s backwards;
+    }
+
+    .flower--1 .flower__line__leaf--6 {
+      animation: blooming-leaf-left var(--fl-speed) 2s backwards;
+    }
+
+    .flower--2 {
+      left: 50%;
+      transform: rotate(20deg);
+      animation: moving-flower-2 4s linear infinite;
+    }
+
+    .flower--2 .flower__line {
+      height: 60vmin;
+      animation-delay: 0.6s;
+    }
+
+    .flower--2 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 1.9s backwards;
+    }
+
+    .flower--2 .flower__line__leaf--2 {
+      animation: blooming-leaf-right var(--fl-speed) 1.7s backwards;
+    }
+
+    .flower--2 .flower__line__leaf--3 {
+      animation: blooming-leaf-left var(--fl-speed) 1.5s backwards;
+    }
+
+    .flower--2 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 1.3s backwards;
+    }
+
+    .flower--3 {
+      left: 50%;
+      transform: rotate(-15deg);
+      animation: moving-flower-3 4s linear infinite;
+    }
+
+    .flower--3 .flower__line {
+      animation-delay: 0.9s;
+    }
+
+    .flower--3 .flower__line__leaf--1 {
+      animation: blooming-leaf-right var(--fl-speed) 2.5s backwards;
+    }
+
+    .flower--3 .flower__line__leaf--2 {
+      animation: blooming-leaf-right var(--fl-speed) 2.3s backwards;
+    }
+
+    .flower--3 .flower__line__leaf--3 {
+      animation: blooming-leaf-left var(--fl-speed) 2.1s backwards;
+    }
+
+    .flower--3 .flower__line__leaf--4 {
+      animation: blooming-leaf-left var(--fl-speed) 1.9s backwards;
+    }
+
+    .flower__leafs {
+      position: relative;
+      animation: blooming-flower 2s backwards;
+    }
+
+    .flower__leafs--1 {
+      animation-delay: 1.1s;
+    }
+
+    .flower__leafs--2 {
+      animation-delay: 1.4s;
+    }
+
+    .flower__leafs--3 {
+      animation-delay: 1.7s;
+    }
+
+    .flower__leafs::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -100%);
+      width: 8vmin;
+      height: 8vmin;
+      background-color: #ffcfe2;
+      filter: blur(10vmin);
+    }
+
+    .flower__leaf {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 8vmin;
+      height: 11vmin;
+      border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
+      background-color: #ffb3d1;
+      background-image: linear-gradient(to top, #ff9ec6, #ffe4ef);
+      transform-origin: bottom center;
+      opacity: 0.9;
+      box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
+    }
+
+    .flower__leaf--1 {
+      transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg);
+    }
+
+    .flower__leaf--2 {
+      transform: translate(-50%, -4%) rotateX(40deg);
+    }
+
+    .flower__leaf--3 {
+      transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg);
+    }
+
+    .flower__leaf--4 {
+      width: 8vmin;
+      height: 8vmin;
+      transform-origin: bottom left;
+      border-radius: 4vmin 10vmin 4vmin 4vmin;
+      transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+      background-image: linear-gradient(to top, rgba(255, 150, 195, 0.5), #ffe0ec);
+      z-index: 1;
+      opacity: 0.8;
+      -webkit-transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+      -moz-transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+      -ms-transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+      -o-transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+    }
+
+    .flower__white-circle {
+      position: absolute;
+      left: -3.5vmin;
+      top: -3vmin;
+      width: 9vmin;
+      height: 4vmin;
+      border-radius: 50%;
+      background-color: #ffcfe2;
+    }
+
+    .flower__white-circle::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      border-radius: inherit;
+      background-image:
+        repeating-linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          67.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          112.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          112.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          22.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          22.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          157.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          67.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          67.5deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 12px
+        ),
+        linear-gradient(90deg, rgb(255, 120, 170), rgb(226, 70, 130));
+    }
+
+    .flower__line {
+      height: 55vmin;
+      width: 1.5vmin;
+      background-image:
+        linear-gradient(to left, rgba(0, 0, 0, 0.2), transparent, rgba(255, 255, 255, 0.2)),
+        linear-gradient(to top, transparent 10%, #ffcfe2, #ffcfe2);
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+      animation: grow-flower-tree 4s backwards;
+    }
+
+    .flower__line__leaf {
+      --w: 7vmin;
+      --h: calc(var(--w) + 2vmin);
+      position: absolute;
+      top: 20%;
+      left: 90%;
+      width: var(--w);
+      height: var(--h);
+      border-top-right-radius: var(--h);
+      border-bottom-left-radius: var(--h);
+      background-image: linear-gradient(to top, rgba(255, 150, 195, 0.45), #ffd9e8);
+    }
+
+    .flower__line__leaf--1 {
+      transform: rotate(70deg) rotateY(30deg);
+    }
+
+    .flower__line__leaf--2 {
+      top: 45%;
+      transform: rotate(70deg) rotateY(30deg);
+    }
+
+    .flower__line__leaf--3,
+    .flower__line__leaf--4,
+    .flower__line__leaf--6 {
+      border-top-right-radius: 0;
+      border-bottom-left-radius: 0;
+      border-top-left-radius: var(--h);
+      border-bottom-right-radius: var(--h);
+      left: -460%;
+      top: 12%;
+      transform: rotate(-70deg) rotateY(30deg);
+    }
+
+    .flower__line__leaf--4 {
+      top: 40%;
+    }
+
+    .flower__line__leaf--5 {
+      top: 0;
+      transform-origin: left;
+      transform: rotate(70deg) rotateY(30deg) scale(0.6);
+    }
+
+    .flower__line__leaf--6 {
+      top: -2%;
+      left: -450%;
+      transform-origin: right;
+      transform: rotate(-70deg) rotateY(30deg) scale(0.6);
+    }
+
+    .flower__light {
+      position: absolute;
+      bottom: 0vmin;
+      width: 1vmin;
+      height: 1vmin;
+      background-color: #ffe9f2;
+      border-radius: 50%;
+      filter: blur(0.2vmin);
+      animation: light-ans 4s linear infinite backwards;
+    }
+
+    .flower__light:nth-child(odd) {
+      background-color: #ffb0cf;
+    }
+
+    .flower__light--1 {
+      left: -2vmin;
+      animation-delay: 1s;
+    }
+
+    .flower__light--2 {
+      left: 3vmin;
+      animation-delay: 0.5s;
+    }
+
+    .flower__light--3 {
+      left: -6vmin;
+      animation-delay: 0.3s;
+    }
+
+    .flower__light--4 {
+      left: 6vmin;
+      animation-delay: 0.9s;
+    }
+
+    .flower__light--5 {
+      left: -1vmin;
+      animation-delay: 1.5s;
+    }
+
+    .flower__light--6 {
+      left: -4vmin;
+      animation-delay: 3s;
+    }
+
+    .flower__light--7 {
+      left: 3vmin;
+      animation-delay: 2s;
+    }
+
+    .flower__light--8 {
+      left: -6vmin;
+      animation-delay: 3.5s;
+    }
+
+    .flower__grass {
+      --c: #ffcfe2;
+      --line-w: 1.5vmin;
+      position: absolute;
+      bottom: 12vmin;
+      left: -7vmin;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      z-index: 20;
+      transform-origin: bottom center;
+      transform: rotate(-48deg) rotateY(40deg);
+    }
+
+    .flower__grass--1 {
+      animation: moving-grass 2s linear infinite;
+    }
+
+    .flower__grass--2 {
+      left: 2vmin;
+      bottom: 10vmin;
+      transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+      opacity: 0.8;
+      z-index: 0;
+      animation: moving-grass--2 1.5s linear infinite;
+    }
+
+    .flower__grass--top {
+      width: 7vmin;
+      height: 10vmin;
+      border-top-right-radius: 100%;
+      border-right: var(--line-w) solid var(--c);
+      transform-origin: bottom center;
+      transform: rotate(-2deg);
+    }
+
+    .flower__grass--bottom {
+      margin-top: -2px;
+      width: var(--line-w);
+      height: 25vmin;
+      background-image: linear-gradient(to top, transparent, var(--c));
+    }
+
+    .flower__grass__leaf {
+      --size: 10vmin;
+      position: absolute;
+      width: calc(var(--size) * 2.1);
+      height: var(--size);
+      border-top-left-radius: var(--size);
+      border-top-right-radius: var(--size);
+      background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+      z-index: 100;
+    }
+
+    .flower__grass__leaf--1 {
+      top: -6%;
+      left: 30%;
+      --size: 6vmin;
+      transform: rotate(-20deg);
+      animation: growing-grass-ans--1 2s 2.6s backwards;
+    }
+
+    @keyframes growing-grass-ans--1 {
+      0% {
+        transform-origin: bottom left;
+        transform: rotate(-20deg) scale(0);
+      }
+    }
+
+    .flower__grass__leaf--2 {
+      top: -5%;
+      left: -110%;
+      --size: 6vmin;
+      transform: rotate(10deg);
+      animation: growing-grass-ans--2 2s 2.4s linear backwards;
+    }
+
+    @keyframes growing-grass-ans--2 {
+      0% {
+        transform-origin: bottom right;
+        transform: rotate(10deg) scale(0);
+      }
+    }
+
+    .flower__grass__leaf--3 {
+      top: 5%;
+      left: 60%;
+      --size: 8vmin;
+      transform: rotate(-18deg) rotateX(-20deg);
+      animation: growing-grass-ans--3 2s 2.2s linear backwards;
+    }
+
+    @keyframes growing-grass-ans--3 {
+      0% {
+        transform-origin: bottom left;
+        transform: rotate(-18deg) rotateX(-20deg) scale(0);
+      }
+    }
+
+    .flower__grass__leaf--4 {
+      top: 6%;
+      left: -135%;
+      --size: 8vmin;
+      transform: rotate(2deg);
+      animation: growing-grass-ans--4 2s 2s linear backwards;
+    }
+
+    @keyframes growing-grass-ans--4 {
+      0% {
+        transform-origin: bottom right;
+        transform: rotate(2deg) scale(0);
+      }
+    }
+
+    .flower__grass__leaf--5 {
+      top: 20%;
+      left: 60%;
+      --size: 10vmin;
+      transform: rotate(-24deg) rotateX(-20deg);
+      animation: growing-grass-ans--5 2s 1.8s linear backwards;
+    }
+
+    @keyframes growing-grass-ans--5 {
+      0% {
+        transform-origin: bottom left;
+        transform: rotate(-24deg) rotateX(-20deg) scale(0);
+      }
+    }
+
+    .flower__grass__leaf--6 {
+      top: 22%;
+      left: -180%;
+      --size: 10vmin;
+      transform: rotate(10deg);
+      animation: growing-grass-ans--6 2s 1.6s linear backwards;
+    }
+
+    @keyframes growing-grass-ans--6 {
+      0% {
+        transform-origin: bottom right;
+        transform: rotate(10deg) scale(0);
+      }
+    }
+
+    .flower__grass__leaf--7 {
+      top: 39%;
+      left: 70%;
+      --size: 10vmin;
+      transform: rotate(-10deg);
+      animation: growing-grass-ans--7 2s 1.4s linear backwards;
+    }
+
+    @keyframes growing-grass-ans--7 {
+      0% {
+        transform-origin: bottom left;
+        transform: rotate(-10deg) scale(0);
+      }
+    }
+
+    .flower__grass__leaf--8 {
+      top: 40%;
+      left: -215%;
+      --size: 11vmin;
+      transform: rotate(10deg);
+      animation: growing-grass-ans--8 2s 1.2s linear backwards;
+    }
+
+    @keyframes growing-grass-ans--8 {
+      0% {
+        transform-origin: bottom right;
+        transform: rotate(10deg) scale(0);
+      }
+    }
+
+    .flower__grass__overlay {
+      position: absolute;
+      top: -10%;
+      right: 0%;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      filter: blur(1.5vmin);
+      z-index: 100;
+    }
+
+    .flower__g-long {
+      --w: 2vmin;
+      --h: 6vmin;
+      --c: #ffcfe2;
+      position: absolute;
+      bottom: 10vmin;
+      left: -3vmin;
+      transform-origin: bottom center;
+      transform: rotate(-30deg) rotateY(-20deg);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      animation: flower-g-long-ans 3s linear infinite;
+    }
+
+    @keyframes flower-g-long-ans {
+      0%,
+      100% {
+        transform: rotate(-30deg) rotateY(-20deg);
+      }
+      50% {
+        transform: rotate(-32deg) rotateY(-20deg);
+      }
+    }
+
+    .flower__g-long__top {
+      top: calc(var(--h) * -1);
+      width: calc(var(--w) + 1vmin);
+      height: var(--h);
+      border-top-right-radius: 100%;
+      border-right: 0.7vmin solid var(--c);
+      transform: translate(-0.7vmin, 1vmin);
+    }
+
+    .flower__g-long__bottom {
+      width: var(--w);
+      height: 50vmin;
+      transform-origin: bottom center;
+      background-image: linear-gradient(to top, transparent 30%, var(--c));
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+      -webkit-clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+      clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%);
+    }
+
+    .flower__g-right {
+      position: absolute;
+      bottom: 6vmin;
+      left: -2vmin;
+      transform-origin: bottom left;
+      transform: rotate(20deg);
+    }
+
+    .flower__g-right .leaf {
+      width: 30vmin;
+      height: 50vmin;
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid #ffcfe2;
+      background-image: linear-gradient(to bottom, transparent, var(--dark-color) 60%);
+      -webkit-mask-image: linear-gradient(to top, transparent 30%, #fff 60%);
+    }
+
+    .flower__g-right--1 {
+      animation: flower-g-right-ans 2.5s linear infinite;
+    }
+
+    .flower__g-right--2 {
+      left: 5vmin;
+      transform: rotateY(-180deg);
+      animation: flower-g-right-ans--2 3s linear infinite;
+    }
+
+    .flower__g-right--2 .leaf {
+      height: 75vmin;
+      filter: blur(0.3vmin);
+      opacity: 0.8;
+    }
+
+    @keyframes flower-g-right-ans {
+      0%,
+      100% {
+        transform: rotate(20deg);
+      }
+      50% {
+        transform: rotate(24deg) rotateX(-20deg);
+      }
+    }
+
+    @keyframes flower-g-right-ans--2 {
+      0%,
+      100% {
+        transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg);
+      }
+      50% {
+        transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg);
+      }
+    }
+
+    .flower__g-front {
+      position: absolute;
+      bottom: 6vmin;
+      left: 2.5vmin;
+      z-index: 100;
+      transform-origin: bottom center;
+      transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+      animation: flower__g-front-ans 2s linear infinite;
+    }
+
+    @keyframes flower__g-front-ans {
+      0%,
+      100% {
+        transform: rotate(-28deg) rotateY(30deg) scale(1.04);
+      }
+      50% {
+        transform: rotate(-35deg) rotateY(40deg) scale(1.04);
+      }
+    }
+
+    .flower__g-front__line {
+      width: 0.3vmin;
+      height: 20vmin;
+      background-image: linear-gradient(to top, transparent, #ffcfe2, transparent 100%);
+      position: relative;
+    }
+
+    .flower__g-front__leaf-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: bottom left;
+      transform: rotate(10deg);
+    }
+
+    .flower__g-front__leaf-wrapper:nth-child(even) {
+      left: 0vmin;
+      transform: rotateY(-180deg) rotate(5deg);
+      animation: flower__g-front__leaf-left-ans 1s ease-in backwards;
+    }
+
+    .flower__g-front__leaf-wrapper:nth-child(odd) {
+      animation: flower__g-front__leaf-ans 1s ease-in backwards;
+    }
+
+    .flower__g-front__leaf-wrapper--1 {
+      top: -8vmin;
+      transform: scale(0.7);
+      animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important;
+    }
+
+    .flower__g-front__leaf-wrapper--2 {
+      top: -8vmin;
+      transform: rotateY(-180deg) scale(0.7) !important;
+      animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+    }
+
+    .flower__g-front__leaf-wrapper--3 {
+      top: -3vmin;
+      animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards;
+    }
+
+    .flower__g-front__leaf-wrapper--4 {
+      top: -3vmin;
+      transform: rotateY(-180deg) scale(0.9) !important;
+      animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important;
+    }
+
+    @keyframes flower__g-front__leaf-left-ans-2 {
+      0% {
+        transform: rotateY(-180deg) scale(0);
+      }
+    }
+
+    .flower__g-front__leaf-wrapper--5,
+    .flower__g-front__leaf-wrapper--6 {
+      top: 2vmin;
+    }
+
+    .flower__g-front__leaf-wrapper--7,
+    .flower__g-front__leaf-wrapper--8 {
+      top: 6.5vmin;
+    }
+
+    .flower__g-front__leaf-wrapper--2 {
+      animation-delay: 5.2s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--3 {
+      animation-delay: 4.9s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--5 {
+      animation-delay: 4.3s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--6 {
+      animation-delay: 4.1s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--7 {
+      animation-delay: 3.8s !important;
+    }
+
+    .flower__g-front__leaf-wrapper--8 {
+      animation-delay: 3.5s !important;
+    }
+
+    @keyframes flower__g-front__leaf-ans {
+      0% {
+        transform: rotate(10deg) scale(0);
+      }
+    }
+
+    @keyframes flower__g-front__leaf-left-ans {
+      0% {
+        transform: rotateY(-180deg) rotate(5deg) scale(0);
+      }
+    }
+
+    .flower__g-front__leaf {
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 100% 0% 0% 100%/100% 100% 0% 0%;
+      box-shadow: inset 0 2px 1vmin hsla(0, 0%, 100%, 0.2);
+      background-image:
+        linear-gradient(to bottom left, transparent, var(--dark-color)),
+        linear-gradient(to bottom right, #ffcfe2 50%, transparent 50%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom right, #fff 50%, transparent 50%, transparent);
+      mask-image: linear-gradient(to bottom right, #fff 50%, transparent 50%, transparent);
+    }
+
+    .flower__g-fr {
+      position: absolute;
+      bottom: -4vmin;
+      left: vmin;
+      transform-origin: bottom left;
+      z-index: 10;
+      animation: flower__g-fr-ans 2s linear infinite;
+    }
+
+    @keyframes flower__g-fr-ans {
+      0%,
+      100% {
+        transform: rotate(2deg);
+      }
+      50% {
+        transform: rotate(4deg);
+        -webkit-transform: rotate(4deg);
+        -moz-transform: rotate(4deg);
+        -ms-transform: rotate(4deg);
+        -o-transform: rotate(4deg);
+      }
+    }
+
+    .flower__g-fr .leaf {
+      width: 30vmin;
+      height: 50vmin;
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid #ffcfe2;
+      -webkit-mask-image: linear-gradient(to top, transparent 25%, #fff 50%);
+      position: relative;
+      z-index: 1;
+    }
+
+    .flower__g-fr__leaf {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 100% 0% 0% 100%/100% 100% 0% 0%;
+      box-shadow: inset 0 2px 1vmin hsla(0, 0%, 100%, 0.2);
+      background-image:
+        linear-gradient(to bottom left, transparent, var(--dark-color) 98%),
+        linear-gradient(to bottom right, #ffcfe2 45%, transparent 50%, transparent);
+      -webkit-mask-image: linear-gradient(135deg, #fff 40%, transparent 50%, transparent);
+    }
+
+    .flower__g-fr__leaf--1 {
+      left: 20vmin;
+      transform: rotate(45deg);
+      animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards;
+    }
+
+    @keyframes flower__g-fr-leaft-ans-1 {
+      0% {
+        transform-origin: left;
+        transform: rotate(45deg) scale(0);
+      }
+    }
+
+    .flower__g-fr__leaf--2 {
+      left: 12vmin;
+      top: -7vmin;
+      transform: rotate(25deg) rotateY(-180deg);
+      animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards;
+    }
+
+    .flower__g-fr__leaf--3 {
+      left: 15vmin;
+      top: 6vmin;
+      transform: rotate(55deg);
+      animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards;
+    }
+
+    .flower__g-fr__leaf--4 {
+      left: 6vmin;
+      top: -2vmin;
+      transform: rotate(25deg) rotateY(-180deg);
+      animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards;
+    }
+
+    .flower__g-fr__leaf--5 {
+      left: 10vmin;
+      top: 14vmin;
+      transform: rotate(55deg);
+      animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards;
+    }
+
+    @keyframes flower__g-fr-leaft-ans-5 {
+      0% {
+        transform-origin: left;
+        transform: rotate(55deg) scale(0);
+      }
+    }
+
+    .flower__g-fr__leaf--6 {
+      left: 0vmin;
+      top: 6vmin;
+      transform: rotate(25deg) rotateY(-180deg);
+      animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards;
+    }
+
+    @keyframes flower__g-fr-leaft-ans-6 {
+      0% {
+        transform-origin: right;
+        transform: rotate(25deg) rotateY(-180deg) scale(0);
+      }
+    }
+
+    .flower__g-fr__leaf--7 {
+      left: 5vmin;
+      top: 22vmin;
+      transform: rotate(45deg);
+      animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards;
+    }
+
+    @keyframes flower__g-fr-leaft-ans-7 {
+      0% {
+        transform-origin: left;
+        transform: rotate(45deg) scale(0);
+      }
+    }
+
+    .flower__g-fr__leaf--8 {
+      left: -4vmin;
+      top: 15vmin;
+      transform: rotate(15deg) rotateY(-180deg);
+      animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards;
+    }
+
+    @keyframes flower__g-fr-leaft-ans-8 {
+      0% {
+        transform-origin: right;
+        transform: rotate(15deg) rotateY(-180deg) scale(0);
+      }
+    }
+
+    .long-g {
+      position: absolute;
+      bottom: 25vmin;
+      left: -42vmin;
+      transform-origin: bottom left;
+    }
+
+    .long-g--1 {
+      bottom: 0vmin;
+      transform: scale(0.8) rotate(-5deg);
+    }
+
+    .long-g--1 .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 40%, #fff 80%) !important;
+    }
+
+    .long-g--1 .leaf--1 {
+      --w: 5vmin;
+      --h: 60vmin;
+      left: -2vmin;
+      transform: rotate(3deg) rotateY(-180deg);
+    }
+
+    .long-g--2,
+    .long-g--3 {
+      bottom: -3vmin;
+      left: -35vmin;
+      transform-origin: center;
+      transform: scale(0.6) rotateX(60deg);
+    }
+
+    .long-g--2 .leaf,
+    .long-g--3 .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 50%, #fff 80%) !important;
+    }
+
+    .long-g--2 .leaf--1,
+    .long-g--3 .leaf--1 {
+      left: -1vmin;
+      transform: rotateY(-180deg);
+    }
+
+    .long-g--3 {
+      left: -17vmin;
+      bottom: 0vmin;
+    }
+
+    .long-g--3 .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 40%, #fff 80%) !important;
+    }
+
+    .long-g--4 {
+      left: 25vmin;
+      bottom: -3vmin;
+      transform-origin: center;
+      transform: scale(0.6) rotateX(60deg);
+    }
+
+    .long-g--4 .leaf {
+      -webkit-mask-image: linear-gradient(to top, transparent 50%, #fff 80%) !important;
+    }
+
+    .long-g--5 {
+      left: 42vmin;
+      bottom: 0vmin;
+      transform: scale(0.8) rotate(2deg);
+    }
+
+    .long-g--6 {
+      left: 0vmin;
+      bottom: -20vmin;
+      z-index: 100;
+      filter: blur(0.3vmin);
+      transform: scale(0.8) rotate(2deg);
+    }
+
+    .long-g--7 {
+      left: 35vmin;
+      bottom: 20vmin;
+      z-index: -1;
+      filter: blur(0.3vmin);
+      transform: scale(0.6) rotate(2deg);
+      opacity: 0.7;
+    }
+
+    .long-g .leaf {
+      --w: 15vmin;
+      --h: 40vmin;
+      --c: #ff9ec4;
+      position: absolute;
+      bottom: 0;
+      width: var(--w);
+      height: var(--h);
+      border-top-left-radius: 100%;
+      border-left: 2vmin solid var(--c);
+      -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+      transform-origin: bottom center;
+    }
+
+    .long-g .leaf--0 {
+      left: 2vmin;
+      animation: leaf-ans-1 4s linear infinite;
+    }
+
+    .long-g .leaf--1 {
+      --w: 5vmin;
+      --h: 60vmin;
+      animation: leaf-ans-1 4s linear infinite;
+    }
+
+    .long-g .leaf--2 {
+      --w: 10vmin;
+      --h: 40vmin;
+      left: -0.5vmin;
+      bottom: 5vmin;
+      transform-origin: bottom left;
+      transform: rotateY(-180deg);
+      animation: leaf-ans-2 3s linear infinite;
+    }
+
+    .long-g .leaf--3 {
+      --w: 5vmin;
+      --h: 30vmin;
+      left: -1vmin;
+      bottom: 3.2vmin;
+      transform-origin: bottom left;
+      transform: rotate(-10deg) rotateY(-180deg);
+      animation: leaf-ans-3 3s linear infinite;
+    }
+
+    @keyframes leaf-ans-1 {
+      0%,
+      100% {
+        transform: rotate(-5deg) scale(1);
+      }
+      50% {
+        transform: rotate(5deg) scale(1.1);
+      }
+    }
+
+    @keyframes leaf-ans-2 {
+      0%,
+      100% {
+        transform: rotateY(-180deg) rotate(5deg);
+      }
+      50% {
+        transform: rotateY(-180deg) rotate(0deg) scale(1.1);
+      }
+    }
+
+    @keyframes leaf-ans-3 {
+      0%,
+      100% {
+        transform: rotate(-10deg) rotateY(-180deg);
+      }
+      50% {
+        transform: rotate(-20deg) rotateY(-180deg);
+      }
+    }
+
+    .grow-ans {
+      animation: grow-ans 2s var(--d) backwards;
+    }
+
+    @keyframes grow-ans {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes light-ans {
+      0% {
+        opacity: 0;
+        transform: translateY(0vmin);
+      }
+      25% {
+        opacity: 1;
+        transform: translateY(-5vmin) translateX(-2vmin);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-15vmin) translateX(2vmin);
+        filter: blur(0.2vmin);
+      }
+      75% {
+        transform: translateY(-20vmin) translateX(-2vmin);
+        filter: blur(0.2vmin);
+      }
+      100% {
+        transform: translateY(-30vmin);
+        opacity: 0;
+        filter: blur(1vmin);
+      }
+    }
+
+    @keyframes moving-flower-1 {
+      0%,
+      100% {
+        transform: rotate(2deg);
+      }
+      50% {
+        transform: rotate(-2deg);
+      }
+    }
+
+    @keyframes moving-flower-2 {
+      0%,
+      100% {
+        transform: rotate(18deg);
+      }
+      50% {
+        transform: rotate(14deg);
+      }
+    }
+
+    @keyframes moving-flower-3 {
+      0%,
+      100% {
+        transform: rotate(-18deg);
+      }
+      50% {
+        transform: rotate(-20deg) rotateY(-10deg);
+      }
+    }
+
+    @keyframes blooming-leaf-right {
+      0% {
+        transform-origin: left;
+        transform: rotate(70deg) rotateY(30deg) scale(0);
+      }
+    }
+
+    @keyframes blooming-leaf-left {
+      0% {
+        transform-origin: right;
+        transform: rotate(-70deg) rotateY(30deg) scale(0);
+      }
+    }
+
+    @keyframes grow-flower-tree {
+      0% {
+        height: 0;
+        border-radius: 1vmin;
+      }
+    }
+
+    @keyframes blooming-flower {
+      0% {
+        transform: scale(0);
+      }
+    }
+
+    @keyframes moving-grass {
+      0%,
+      100% {
+        transform: rotate(-48deg) rotateY(40deg);
+      }
+      50% {
+        transform: rotate(-50deg) rotateY(40deg);
+      }
+    }
+
+    @keyframes moving-grass--2 {
+      0%,
+      100% {
+        transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+      }
+      50% {
+        transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg);
+      }
+    }
+
+    .growing-grass {
+      animation: growing-grass-ans 1s 2s backwards;
+    }
+
+    @keyframes growing-grass-ans {
+      0% {
+        transform: scale(0);
+      }
+    }
+
+    .not-loaded * {
+      animation-play-state: paused !important;
+    }
+
+    /*# sourceMappingURL=style.css.map */
+  </style>
+
+  <\!-- Document Title -->
+  <title>FLOWERS</title>
+  <style>
+    /* Tombol "Kembali" di halaman bunga */
+    .nav {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      opacity: 0;
+      animation: navIn 1.2s ease 2.5s forwards;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 3em;
+      background: rgba(43, 16, 32, 0.88);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: #f2b5cf;
+      font: 600 15px 'Courier New', Courier, monospace;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(255, 194, 218, 0.45);
+      transition: all 450ms ease-in-out;
+    }
+
+    .nav a:hover {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px 0 #ff7eb3;
+    }
+
+    .nav--r {
+      left: auto;
+      right: 18px;
+    }
+
+    @keyframes navIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="not-loaded">
+  <\!-- Tombol kembali ke halaman 2 -->
+  <div class="nav">
+    <a href="#" onclick="parent.postMessage('prev', '*'); return false;">&#8249; Kembali</a>
+  </div>
+
+  <\!-- Tombol lanjut ke halaman 4 -->
+  <div class="nav nav--r">
+    <a href="#" onclick="parent.postMessage('next', '*'); return false;">Lanjut &#8250;</a>
+  </div>
+
+  <\!-- Background -->
+  <div class="night"></div>
+
+  <\!-- Flower -->
+  <div class="flowers">
+    <div class="flower flower--1">
+      <div class="flower__leafs flower__leafs--1">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+        <div class="flower__line__leaf flower__line__leaf--5"></div>
+        <div class="flower__line__leaf flower__line__leaf--6"></div>
+      </div>
+    </div>
+
+    <div class="flower flower--2">
+      <div class="flower__leafs flower__leafs--2">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="flower flower--3">
+      <div class="flower__leafs flower__leafs--3">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__white-circle"></div>
+
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:1.2s">
+      <div class="flower__g-long">
+        <div class="flower__g-long__top"></div>
+        <div class="flower__g-long__bottom"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--1">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="growing-grass">
+      <div class="flower__grass flower__grass--2">
+        <div class="flower__grass--top"></div>
+        <div class="flower__grass--bottom"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+        <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+        <div class="flower__grass__overlay"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.4s">
+      <div class="flower__g-right flower__g-right--1">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-right flower__g-right--2">
+        <div class="leaf"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:2.8s">
+      <div class="flower__g-front">
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8">
+          <div class="flower__g-front__leaf"></div>
+        </div>
+        <div class="flower__g-front__line"></div>
+      </div>
+    </div>
+
+    <div class="grow-ans" style="--d:3.2s">
+      <div class="flower__g-fr">
+        <div class="leaf"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+        <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--0">
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:2.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--1">
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.8s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--2">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--3">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--4">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--5">
+      <div class="grow-ans" style="--d:4s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--6">
+      <div class="grow-ans" style="--d:4.2s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.4s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.6s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:4.8s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+
+    <div class="long-g long-g--7">
+      <div class="grow-ans" style="--d:3s">
+        <div class="leaf leaf--0"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.2s">
+        <div class="leaf leaf--1"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.5s">
+        <div class="leaf leaf--2"></div>
+      </div>
+      <div class="grow-ans" style="--d:3.6s">
+        <div class="leaf leaf--3"></div>
+      </div>
+    </div>
+  </div>
+
+  <\!-- Title -->
+  <h1 class="title"><span id="title"></span></h1>
+</body>
+
+</html>
+
+<\!-- Import Javascript -->
+<script>
+
+    onload = () => {
+      const c = setTimeout(() => {
+        document.body.classList.remove("not-loaded");
+
+        const titles = ('I LOVE U').split('')
+        const titleElement = document.getElementById('title');
+        let index = 0;
+
+        function appendTitle() {
+          if (index < titles.length) {
+            titleElement.innerHTML += titles[index];
+            index++;
+            setTimeout(appendTitle, 300); // 1000ms delay
+          }
+        }
+
+        appendTitle();
+
+        clearTimeout(c);
+      }, 1000);
+    };
+  <\/script>
+  </script>
+
+  <!-- =====================================================================
+       HALAMAN 4 - Kuis kecil (Q&A) dengan maskot
+       ===================================================================== -->
+  <script type="text/plain" id="page4">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *, *::after, *::before { padding: 0; margin: 0; box-sizing: border-box; }
+
+    :root {
+      --dark-color: #1a0912;
+      --rose-soft: #ffc2da;
+      --rose-pale: #ffe3ee;
+      --glow: #ff7eb3;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      background: var(--dark-color);
+      color: var(--rose-pale);
+      font-family: 'Courier New', Courier, monospace;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .night {
+      position: fixed;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 100%;
+      filter: blur(0.1vmin);
+      background-image:
+        radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+        radial-gradient(ellipse at bottom, var(--dark-color), rgba(255, 150, 195, 0.28)),
+        repeating-linear-gradient(220deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px),
+        repeating-linear-gradient(189deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px),
+        repeating-linear-gradient(148deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px),
+        linear-gradient(90deg, rgb(255, 214, 230), rgb(250, 178, 208));
+    }
+
+    /* ---------- tata letak ---------- */
+    .wrap {
+      position: relative;
+      z-index: 3;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 4vh 18px 104px;
+    }
+
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .1em .6em;
+      text-align: center;
+      font-size: clamp(16px, 4.6vw, 24px);
+      letter-spacing: .08em;
+      text-shadow: 0 0 18px var(--glow);
+    }
+
+    .intro .w { display: inline-flex; }
+
+    .intro .l {
+      opacity: 0;
+      animation: typing 1s ease forwards;
+    }
+
+    @keyframes typing { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ---------- maskot: call duck & kucing munchkin ---------- */
+    .pals {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .pal {
+      width: 118px;
+      height: 112px;
+      overflow: visible;
+      animation: float 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 16px rgba(255, 126, 179, .5));
+    }
+
+    .pal.cat { animation-delay: -1.6s; }
+
+    .pal .body { transform-box: fill-box; transform-origin: 50% 100%; }
+
+    .pal .en {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 4.2s infinite;
+    }
+
+    .pal .eh, .pal .mo { display: none; }
+
+    .pal .wing { transform-box: fill-box; transform-origin: 50% 20%; }
+    .pal .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: tailwag 2.4s ease-in-out infinite; }
+
+    .pals.happy .pal .en, .pals.happy .pal .ms { display: none; }
+    .pals.happy .pal .eh, .pals.happy .pal .mo { display: inline; }
+    .pals.happy .pal .body { animation: squash .6s ease 2; }
+    .pals.happy .pal .wing { animation: flap .22s ease 8; }
+    .pals.happy .pal .tail { animation-duration: .5s; }
+
+    .pals.shy .pal { animation: wiggle .5s ease 3; }
+    .pals.shy .pal .ck { opacity: .95; }
+
+    .pals.wow .pal .en { animation: none; transform: scale(1.4); }
+    .pals.wow .pal .ms { display: none; }
+    .pals.wow .pal .mo { display: inline; }
+    .pals.wow .pal .body { animation: squash .5s ease 1; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95%           { transform: scaleY(.1); }
+    }
+
+    @keyframes squash {
+      0%, 100% { transform: scale(1, 1); }
+      30%      { transform: scale(1.12, .86); }
+      60%      { transform: scale(.92, 1.12) translateY(-10px); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0); }
+      25%      { transform: rotate(-7deg); }
+      75%      { transform: rotate(7deg); }
+    }
+
+    @keyframes flap {
+      0%, 100% { transform: rotate(0); }
+      50%      { transform: rotate(-26deg); }
+    }
+
+    @keyframes tailwag {
+      0%, 100% { transform: rotate(0); }
+      50%      { transform: rotate(14deg); }
+    }
+
+    .say {
+      position: fixed;
+      z-index: 9;
+      pointer-events: none;
+      padding: 4px 11px;
+      border-radius: 14px;
+      background: #ffe3ee;
+      color: #7a2b52;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      animation: sayup 1.5s ease-out forwards;
+    }
+
+    @keyframes sayup {
+      0%   { opacity: 0; transform: translate(-50%, 0) scale(.6); }
+      15%  { opacity: 1; transform: translate(-50%, -8px) scale(1.05); }
+      80%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -36px) scale(1); }
+    }
+
+    /* ---------- progres ---------- */
+    .prog { display: flex; gap: 10px; font-size: 22px; }
+
+    .prog span {
+      color: #5a3045;
+      transition: color .4s ease, text-shadow .4s ease;
+    }
+
+    .prog span.on {
+      color: #ff7eb3;
+      text-shadow: 0 0 14px #ff7eb3;
+      animation: heartpop .6s cubic-bezier(.2, 1.6, .4, 1);
+    }
+
+    @keyframes heartpop {
+      0%   { transform: scale(.5); }
+      60%  { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+
+    /* ---------- kartu pertanyaan ---------- */
+    .card {
+      width: min(520px, 100%);
+      padding: 22px 20px;
+      border-radius: 22px;
+      background: rgba(43, 16, 32, .72);
+      box-shadow: inset 0 0 0 1px rgba(255, 194, 218, .28), 0 0 60px rgba(255, 126, 179, .12);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      animation: pop .6s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+
+    @keyframes pop {
+      0%   { opacity: 0; transform: scale(.86) translateY(22px); }
+      60%  { opacity: 1; transform: scale(1.03) translateY(0); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    .q {
+      font-size: clamp(16px, 4.6vw, 22px);
+      line-height: 1.5;
+      text-align: center;
+      text-shadow: 0 0 12px rgba(255, 126, 179, .4);
+    }
+
+    .opts { display: grid; gap: 10px; margin-top: 16px; }
+
+    .opt, .btn {
+      border: none;
+      font-family: inherit;
+      font-weight: 600;
+      color: #f2b5cf;
+      background: #2b1020;
+      box-shadow: inset 0 0 0 1px rgba(255, 194, 218, .35);
+      cursor: pointer;
+      transition: all 350ms ease-in-out;
+      text-decoration: none;
+    }
+
+    .opt {
+      min-height: 50px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      font-size: clamp(14px, 3.8vw, 17px);
+      text-align: center;
+    }
+
+    .opt:hover:not(:disabled) {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      color: #fff;
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 0 40px 0 rgba(255, 126, 179, .6);
+    }
+
+    .opt.chosen {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      color: #fff;
+      box-shadow: 0 0 40px 0 rgba(255, 126, 179, .6);
+    }
+
+    .opt.dim { opacity: .35; }
+    .opt:disabled { cursor: default; }
+
+    .reply {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-align: center;
+      line-height: 1.5;
+      font-size: clamp(14px, 3.8vw, 17px);
+      background: rgba(255, 126, 179, .16);
+      animation: pop .5s cubic-bezier(.2, 1.4, .4, 1) both;
+    }
+
+    .next-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+    .btn {
+      min-width: 9em;
+      height: 3em;
+      padding: 0 1.4em;
+      border-radius: 3em;
+      font-size: clamp(13px, 3.6vw, 16px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px 0 rgba(255, 126, 179, .6);
+    }
+
+    .btn--ghost { min-width: 0; background: transparent; }
+
+    /* ---------- tombol yang kabur ---------- */
+    .arena { position: relative; height: 150px; margin-top: 8px; }
+
+    .arena .opt {
+      position: absolute;
+      width: 47%;
+      font-size: clamp(13px, 3.5vw, 16px);
+      padding: 8px 10px;
+      transition: left .35s cubic-bezier(.3, 1.6, .5, 1), top .35s cubic-bezier(.3, 1.6, .5, 1),
+                  transform .35s ease, background .35s ease;
+    }
+
+    .arena .yes {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      color: #fff;
+      animation: beat 1.4s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 126, 179, .55); }
+      50%      { box-shadow: 0 0 0 12px rgba(255, 126, 179, 0); }
+    }
+
+    .arena .no.wob { animation: nowob .4s ease; }
+
+    @keyframes nowob {
+      0%, 100% { rotate: 0deg; }
+      25%      { rotate: -12deg; }
+      75%      { rotate: 12deg; }
+    }
+
+    .arena .no.giveup {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      color: #fff;
+    }
+
+    /* ---------- hasil ---------- */
+    .end-heart {
+      display: block;
+      text-align: center;
+      font-size: 54px;
+      color: #ff7eb3;
+      text-shadow: 0 0 26px #ff7eb3;
+      animation: bigbeat 1.3s ease-in-out infinite;
+    }
+
+    @keyframes bigbeat {
+      0%, 100% { transform: scale(1); }
+      15%      { transform: scale(1.25); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.15); }
+    }
+
+    .end-title { margin-top: 6px; text-align: center; font-size: clamp(18px, 5vw, 26px); text-shadow: 0 0 14px var(--glow); }
+    .end-text { margin-top: 10px; text-align: center; line-height: 1.6; font-size: clamp(14px, 3.8vw, 17px); color: var(--rose-soft); }
+
+    /* ---------- hati melayang ---------- */
+    .fx {
+      position: fixed;
+      z-index: 9;
+      pointer-events: none;
+      font-size: 20px;
+      color: #ff7eb3;
+      text-shadow: 0 0 10px #ff7eb3;
+      animation: rise 1.2s ease-out forwards;
+    }
+
+    @keyframes rise {
+      from { opacity: 1; transform: translate(0, 0) scale(.6) rotate(0); }
+      to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--r)); }
+    }
+
+    /* ---------- tombol bawah ---------- */
+    .actions {
+      position: fixed;
+      left: 0; right: 0;
+      bottom: 3vh;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .actions .go { opacity: 0; pointer-events: none; transform: translateY(14px); }
+    .actions .go.show { opacity: 1; pointer-events: auto; transform: none; }
+
+    button:focus-visible, a:focus-visible { outline: 2px solid #ffc2da; outline-offset: 4px; }
+
+    /* ---------- kelopak jatuh ---------- */
+    .petals { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+
+    .petal {
+      position: absolute;
+      top: -6vh;
+      left: var(--l);
+      width: var(--s);
+      height: calc(var(--s) * .8);
+      opacity: .85;
+      will-change: transform;
+      background: linear-gradient(135deg, #ffe9f2, #ff9ec6);
+      border-radius: 150% 0 150% 0;
+      animation: fall var(--t) linear var(--d) infinite;
+    }
+
+    @keyframes fall {
+      0%   { transform: translate3d(0, -6vh, 0) rotate(0); }
+      100% { transform: translate3d(var(--x), 112vh, 0) rotate(var(--r)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .petal { animation-duration: 60s; }
+      .mascot, .end-heart { animation: none; }
+    }
+  </style>
+  <title>Kuis Kecil</title>
+</head>
+<body>
+  <div class="night"></div>
+  <div class="petals"></div>
+
+  <div class="wrap">
+    <h1 class="intro"></h1>
+
+    <div class="pals" id="pals">
+      <svg class="pal duck" viewBox="0 0 120 116" aria-hidden="true">
+        <defs>
+          <radialGradient id="dg" cx="40%" cy="28%" r="90%">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="1" stop-color="#f6eaef" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="60" cy="112" rx="36" ry="4.5" fill="#000" opacity=".25" />
+        <g class="body">
+          <path d="M40 100 L25 110 Q32 115 40 110 Q48 115 55 110 Z" fill="#ffa94d" />
+          <path d="M80 100 L65 110 Q72 115 80 110 Q88 115 95 110 Z" fill="#ffa94d" />
+          <path d="M40 101 L33 110 M40 101 L40 110 M40 101 L47 110 M80 101 L73 110 M80 101 L80 110 M80 101 L87 110" stroke="#e58a2b" stroke-width="1" fill="none" stroke-linecap="round" />
+          <path d="M92 78 Q112 74 110 50 Q101 58 90 64 Z" fill="url(#dg)" />
+          <ellipse cx="60" cy="80" rx="37" ry="27" fill="url(#dg)" />
+          <ellipse class="wing" cx="29" cy="80" rx="9.5" ry="16" transform="rotate(10 29 80)" fill="#f3e6ec" />
+          <ellipse class="wing" cx="91" cy="80" rx="9.5" ry="16" transform="rotate(-10 91 80)" fill="#f3e6ec" />
+          <ellipse cx="60" cy="44" rx="30" ry="27" fill="url(#dg)" />
+          <g transform="translate(37 21)">
+            <ellipse cx="0" cy="-5" rx="3.6" ry="4.6" fill="#ffb3cf" />
+            <ellipse cx="0" cy="-5" rx="3.6" ry="4.6" transform="rotate(72)" fill="#ffb3cf" />
+            <ellipse cx="0" cy="-5" rx="3.6" ry="4.6" transform="rotate(144)" fill="#ffb3cf" />
+            <ellipse cx="0" cy="-5" rx="3.6" ry="4.6" transform="rotate(216)" fill="#ffb3cf" />
+            <ellipse cx="0" cy="-5" rx="3.6" ry="4.6" transform="rotate(288)" fill="#ffb3cf" />
+            <circle cx="0" cy="0" r="2.4" fill="#ff7eb3" />
+          </g>
+          <g class="en">
+            <circle cx="47" cy="40" r="5.6" fill="#3a1428" />
+            <circle cx="73" cy="40" r="5.6" fill="#3a1428" />
+            <circle cx="49" cy="38" r="2" fill="#fff" />
+            <circle cx="75" cy="38" r="2" fill="#fff" />
+          </g>
+          <g class="eh">
+            <path d="M41 43 q6 -9 12 0" stroke="#3a1428" stroke-width="3.4" fill="none" stroke-linecap="round" />
+            <path d="M67 43 q6 -9 12 0" stroke="#3a1428" stroke-width="3.4" fill="none" stroke-linecap="round" />
+          </g>
+          <ellipse class="ck" cx="36" cy="52" rx="6" ry="4" fill="#ff8fb5" opacity=".35" />
+          <ellipse class="ck" cx="84" cy="52" rx="6" ry="4" fill="#ff8fb5" opacity=".35" />
+          <path d="M43 55 Q43 47 60 47 Q77 47 77 55 Q77 63 60 64 Q43 63 43 55 Z" fill="#ffa63d" />
+          <ellipse cx="60" cy="49.5" rx="8" ry="1.7" fill="#ffd69a" />
+          <circle cx="54" cy="52" r="1" fill="#c97a1f" />
+          <circle cx="66" cy="52" r="1" fill="#c97a1f" />
+          <path class="ms" d="M47 57.5 Q60 62 73 57.5" stroke="#c97a1f" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <path class="mo" d="M48 57.5 Q60 71 72 57.5 Z" fill="#e85d8a" />
+        </g>
+      </svg>
+
+      <svg class="pal cat" viewBox="0 0 120 114" aria-hidden="true">
+        <defs>
+          <radialGradient id="cg" cx="40%" cy="30%" r="85%">
+            <stop offset="0" stop-color="#ffeedb" />
+            <stop offset="1" stop-color="#f6b684" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="60" cy="109" rx="36" ry="4.5" fill="#000" opacity=".25" />
+        <g class="body">
+          <path class="tail" d="M92 96 q24 2 18 -24" stroke="#f1a46c" stroke-width="9" fill="none" stroke-linecap="round" />
+          <ellipse cx="60" cy="90" rx="36" ry="20" fill="url(#cg)" />
+          <ellipse cx="44" cy="106" rx="11" ry="6" fill="#fff1e2" />
+          <ellipse cx="76" cy="106" rx="11" ry="6" fill="#fff1e2" />
+          <path d="M30 42 L27 12 L53 26z" fill="url(#cg)" />
+          <path d="M90 42 L93 12 L67 26z" fill="url(#cg)" />
+          <path d="M33 34 L32 19 L46 27z" fill="#ffb3c7" />
+          <path d="M87 34 L88 19 L74 27z" fill="#ffb3c7" />
+          <ellipse cx="60" cy="50" rx="35" ry="30" fill="url(#cg)" />
+          <path d="M60 22 v8 M52 24 l2 7 M68 24 l-2 7" stroke="#e8935a" stroke-width="3" stroke-linecap="round" />
+          <g class="en">
+            <circle cx="46" cy="50" r="5.4" fill="#3a1428" />
+            <circle cx="74" cy="50" r="5.4" fill="#3a1428" />
+            <circle cx="48" cy="48" r="1.9" fill="#fff" />
+            <circle cx="76" cy="48" r="1.9" fill="#fff" />
+          </g>
+          <g class="eh">
+            <path d="M40 53 q6 -9 12 0" stroke="#3a1428" stroke-width="3.4" fill="none" stroke-linecap="round" />
+            <path d="M68 53 q6 -9 12 0" stroke="#3a1428" stroke-width="3.4" fill="none" stroke-linecap="round" />
+          </g>
+          <ellipse class="ck" cx="34" cy="61" rx="7" ry="4.5" fill="#ff8fb5" opacity=".4" />
+          <ellipse class="ck" cx="86" cy="61" rx="7" ry="4.5" fill="#ff8fb5" opacity=".4" />
+          <path d="M56 58 q4 -3 8 0 q-4 5 -8 0z" fill="#ff7e9f" />
+          <path class="ms" d="M60 62 q-4 6 -9 3 M60 62 q4 6 9 3" stroke="#7a3a2a" stroke-width="2" fill="none" stroke-linecap="round" />
+          <path class="mo" d="M53 64 q7 12 14 0z" fill="#e85d8a" />
+          <path d="M29 57 l-14 -3 M29 63 l-14 3 M91 57 l14 -3 M91 63 l14 3" stroke="#fff1e2" stroke-width="1.8" stroke-linecap="round" opacity=".9" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="prog" id="prog"></div>
+    <div class="card" id="card"></div>
+  </div>
+
+  <div class="actions">
+    <a href="#" class="btn btn--ghost" onclick="parent.postMessage('prev', '*'); return false;">Kembali</a>
+    <a href="#" class="btn go" id="go" onclick="parent.postMessage('next', '*'); return false;"></a>
+  </div>
+
+  <script>
+    // =====================================================================
+    //  EDIT DI SINI - semua teks kuis ada di bagian ini
+    //  (maskot: call duck & kucing munchkin, otomatis bereaksi tiap jawaban)
+    // =====================================================================
+    const INTRO = 'Kuis Kecil Buat Kamu ✿'
+
+    // Ada dua jenis pertanyaan:
+    //
+    // 1) type: 'choice'  -> pilihan jawaban. Setiap pilihan ditulis [ 'teks pilihan', 'balasan lucu' ]
+    //    Tambah / hapus baris pilihan sesukamu (2 sampai 4 pilihan paling enak).
+    //
+    // 2) type: 'runaway' -> tombol "Tidak" yang kabur-kabur.
+    //    Kalau ESCAPES = 0, tombol "Tidak" kabur SELAMANYA (tidak pernah bisa dipencet).
+    //    Kalau ESCAPES = angka (misalnya 5), tombolnya menyerah setelah sebanyak itu dan
+    //    berubah jadi jawaban "Iya"; untuk itu tambahkan giveUp: 'teks' dan giveUpReply: 'balasan'
+    //    pada pertanyaannya.
+    //
+    // Tambah pertanyaan baru dengan menyalin satu blok { ... }, lalu beri koma di antaranya.
+    const QUESTIONS = [
+       {
+          type: 'choice',
+          q: 'tebak seberapa seringg aku mikirinn kamuuu',
+          options: [
+            ['sehari sekali', 'lebih nggakk sieee'],
+            ['sehari 3 kali', 'setara jadwal makan ku ini'],
+            ['tiap detikk', 'mwehehehheh tau ajahhh']
+          ]
+        },
+        {
+          type: 'choice',
+          q: 'Tebak, hal kecil tentang kamu yang paling bikin akuu kecintaan sama kamuu',
+          options: [
+            ['Senyum kamuu 😊', 'Senyum itu bikin hariku langsung terasa lebih baik 🥹'],
+            ['Tawamuu ', 'Dengar kamu ketawa itu obat paling manjur 😌'],
+            ['kayaknya semuanya dahh , nggak bisa pilih 🥰', 'Sebenarnya memang semuanya 💗']
+          ]
+        },
+        {
+          type: 'choice',
+          q: 'Di ulang tahunmu tahun depan, kamu pengen nya aku ngapainn',
+          options: [
+            ['ajak kamu jalan-jalan keluar kota', 'doakan aja lancar semua faktor nya'],
+            ['kasih hadiah lebih banyakk', 'mudahan duit ku banyakk hhehehehe'],
+            ['Duduk di sampingmu dan tetap sama kamuu', 'jadiii gituwww']
+          ]
+        },
+        {
+          // pertanyaan penutup: tombol "Nggak" kabur terus sampai menyerah
+          type: 'runaway',
+          q: 'Kamu mau kan, ulang tahun tahun depan masih jadi pacarku? 🥺',
+          yes: 'Mau banget 💗',
+          no: 'Nggak',
+          yesReply: 'Yeay!! Janji ya, tahun depan, tahun depannya lagi, dan seterusnya 🥹💗',
+          giveUp: 'Iya deh 🙈',
+          giveUpReply: 'Yeay!! Janji ya, tahun depan, tahun depannya lagi, dan seterusnya 🥹💗'
+        }
+      ]
+
+
+    // Layar penutup setelah semua pertanyaan
+    const ENDING = {
+      title: 'Yeay, kita lanjut tahun depan! 💗',
+      text: 'Terima kasih sudah mau. Ada satu lagi yang mau kutunjukkan...',
+      button: 'Lanjut ›'
+    }
+
+    // 0 = tombol "Tidak" kabur tanpa batas | angka lain = menyerah setelah sebanyak itu
+    const ESCAPES = 0
+    // Komentar maskot saat tombol "Tidak" kabur (diambil bergantian)
+    const OOPS = ['Eh?! 😳', 'Kok kabur sih 😆', 'Jangan dipencet dong!', 'Tombolnya malu 🙈', 'Eits, nggak bisa 😝', 'Pilihannya cuma satu ya 💗', 'Sudah, pencet yang pink aja 🥰', 'Tombolnya lagi olahraga 🏃', 'Coba lagi... kalau bisa ✨']
+    // =====================================================================
+
+    const $ = (id) => document.getElementById(id)
+    const card = $('card')
+    const pals = $('pals')
+    const prog = $('prog')
+    const goBtn = $('go')
+    goBtn.textContent = ENDING.button
+
+    // judul pembuka: huruf muncul acak, dibungkus per kata
+    const intro = document.querySelector('.intro')
+    intro.setAttribute('aria-label', INTRO)
+    INTRO.split(' ').forEach((word) => {
+      const w = document.createElement('span')
+      w.className = 'w'
+      word.split('').forEach((ch) => {
+        const l = document.createElement('span')
+        l.className = 'l'
+        l.textContent = ch
+        l.style.animationDelay = (Math.random() * 1.6).toFixed(2) + 's'
+        w.appendChild(l)
+      })
+      intro.appendChild(w)
+    })
+
+    // kelopak jatuh
+    const petals = document.querySelector('.petals')
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement('span')
+      p.className = 'petal'
+      p.style.setProperty('--l', (Math.random() * 100).toFixed(1) + 'vw')
+      p.style.setProperty('--s', (8 + Math.random() * 10).toFixed(1) + 'px')
+      p.style.setProperty('--t', (9 + Math.random() * 8).toFixed(1) + 's')
+      p.style.setProperty('--d', (-Math.random() * 14).toFixed(1) + 's')
+      p.style.setProperty('--x', ((Math.random() - 0.5) * 30).toFixed(1) + 'vw')
+      p.style.setProperty('--r', (360 + Math.random() * 540).toFixed(0) + 'deg')
+      petals.appendChild(p)
+    }
+
+    // progres: satu hati per pertanyaan
+    QUESTIONS.forEach(() => {
+      const h = document.createElement('span')
+      h.textContent = '♥'
+      prog.appendChild(h)
+    })
+
+    // ---------- efek ----------
+    let moodTimer = 0
+    function mood(name, ms) {
+      clearTimeout(moodTimer)
+      pals.classList.remove('happy', 'shy', 'wow')
+      void pals.getBoundingClientRect()
+      if (name) pals.classList.add(name)
+      if (name && ms) moodTimer = setTimeout(() => pals.classList.remove(name), ms)
+    }
+
+    function burst(el, count) {
+      const r = el.getBoundingClientRect()
+      const cx = r.left + r.width / 2
+      const cy = r.top + r.height / 2
+      for (let i = 0; i < (count || 9); i++) {
+        const f = document.createElement('span')
+        f.className = 'fx'
+        f.textContent = ['♥', '♥', '✿', '♡'][i % 4]
+        f.style.left = cx + (Math.random() - 0.5) * r.width * 0.6 + 'px'
+        f.style.top = cy + 'px'
+        f.style.setProperty('--dx', ((Math.random() - 0.5) * 140).toFixed(0) + 'px')
+        f.style.setProperty('--dy', (-70 - Math.random() * 110).toFixed(0) + 'px')
+        f.style.setProperty('--r', ((Math.random() - 0.5) * 80).toFixed(0) + 'deg')
+        f.style.fontSize = 14 + Math.random() * 14 + 'px'
+        document.body.appendChild(f)
+        setTimeout(() => f.remove(), 1300)
+      }
+    }
+
+    // gelembung suara kecil dari bebek / kucing
+    const QUACKS = ['kwek!', 'kwek kwek~', 'kwek 💗']
+    const MEOWS = ['meong~', 'mrow!', 'purr… 💗']
+    function say() {
+      const duck = Math.random() < 0.5
+      const svg = pals.querySelector(duck ? '.duck' : '.cat')
+      const pool = duck ? QUACKS : MEOWS
+      const r = svg.getBoundingClientRect()
+      const b = el('span', 'say', pool[Math.floor(Math.random() * pool.length)])
+      b.style.left = r.left + r.width / 2 + 'px'
+      b.style.top = r.top - 6 + 'px'
+      document.body.appendChild(b)
+      setTimeout(() => b.remove(), 1600)
+    }
+
+    function restartCard() {
+      card.innerHTML = ''
+      card.style.animation = 'none'
+      void card.offsetWidth
+      card.style.animation = ''
+    }
+
+    function el(tag, cls, text) {
+      const e = document.createElement(tag)
+      if (cls) e.className = cls
+      if (text != null) e.textContent = text
+      return e
+    }
+
+    // ---------- alur kuis ----------
+    let idx = 0
+    let answered = false
+
+    function showReply(text, anchor) {
+      answered = true
+      prog.children[idx].classList.add('on')
+      card.appendChild(el('div', 'reply', text))
+      const row = el('div', 'next-row')
+      const last = idx === QUESTIONS.length - 1
+      const nb = el('button', 'btn', last ? 'Selesai ›' : 'Berikutnya ›')
+      nb.type = 'button'
+      nb.onclick = () => { idx++; last ? finish() : show() }
+      row.appendChild(nb)
+      card.appendChild(row)
+      const m = ['happy', 'shy', 'wow'][Math.floor(Math.random() * 3)]
+      mood(m, 1700)
+      burst(anchor)
+      say()
+      nb.focus({ preventScroll: true })
+    }
+
+    function renderChoice(item) {
+      const opts = el('div', 'opts')
+      item.options.forEach(([label, reply]) => {
+        const b = el('button', 'opt', label)
+        b.type = 'button'
+        b.onclick = () => {
+          if (answered) return
+          opts.querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (o !== b) o.classList.add('dim') })
+          b.classList.add('chosen')
+          showReply(reply, b)
+        }
+        opts.appendChild(b)
+      })
+      card.appendChild(opts)
+    }
+
+    function renderRunaway(item) {
+      const arena = el('div', 'arena')
+      const yes = el('button', 'opt yes', item.yes)
+      const no = el('button', 'opt no', item.no)
+      yes.type = no.type = 'button'
+      arena.append(yes, no)
+      card.appendChild(arena)
+
+      let tries = 0
+      let gaveUp = false
+      const place = (b, x, y) => { b.style.left = x + 'px'; b.style.top = y + 'px' }
+
+      // posisi awal setelah kartu tampil
+      requestAnimationFrame(() => {
+        const w = arena.clientWidth
+        place(yes, w * 0.03, 12)
+        place(no, w * 0.53, 12)
+      })
+
+      function escape() {
+        if (gaveUp || answered) return
+        tries++
+        const aw = arena.clientWidth, ah = arena.clientHeight
+        const bw = no.offsetWidth, bh = no.offsetHeight
+        const yr = { x: yes.offsetLeft, y: yes.offsetTop, w: yes.offsetWidth, h: yes.offsetHeight }
+        let x = 0, y = 0
+        for (let n = 0; n < 14; n++) {
+          x = Math.random() * (aw - bw)
+          y = Math.random() * (ah - bh)
+          const overlap = x < yr.x + yr.w + 8 && x + bw > yr.x - 8 && y < yr.y + yr.h + 8 && y + bh > yr.y - 8
+          if (!overlap) break
+        }
+        place(no, x, y)
+        no.classList.remove('wob')
+        void no.offsetWidth
+        no.classList.add('wob')
+        yes.style.transform = 'scale(' + Math.min(1 + tries * 0.05, 1.22).toFixed(2) + ')'
+        mood(tries % 2 ? 'wow' : 'shy', 900)
+        burst(no, 4)
+        say()
+        if (ESCAPES > 0 && item.giveUp && tries >= ESCAPES) {
+          gaveUp = true
+          no.textContent = item.giveUp
+          no.classList.add('giveup')
+          place(no, aw * 0.53, 12)
+          yes.style.transform = ''
+          pals.classList.add('shy')
+        } else {
+          const oops = el('div', 'reply', OOPS[(tries - 1) % OOPS.length])
+          const old = card.querySelector('.reply')
+          if (old) old.remove()
+          card.insertBefore(oops, arena.nextSibling)
+        }
+      }
+
+      no.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') escape() })
+      no.addEventListener('pointerdown', (e) => { if (!gaveUp) { e.preventDefault(); escape() } })
+      no.addEventListener('click', (e) => {
+        if (!gaveUp) { escape(); return }
+        if (answered) return
+        yes.disabled = no.disabled = true
+        const old = card.querySelector('.reply')
+        if (old) old.remove()
+        showReply(item.giveUpReply, no)
+      })
+      yes.addEventListener('click', () => {
+        if (answered) return
+        yes.disabled = no.disabled = true
+        yes.style.transform = ''
+        const old = card.querySelector('.reply')
+        if (old) old.remove()
+        showReply(gaveUp ? item.giveUpReply : item.yesReply, yes)
+      })
+    }
+
+    function show() {
+      answered = false
+      mood(null)
+      restartCard()
+      const item = QUESTIONS[idx]
+      card.appendChild(el('p', 'q', item.q))
+      if (item.type === 'runaway') renderRunaway(item)
+      else renderChoice(item)
+    }
+
+    function finish() {
+      mood('happy', 0)
+      restartCard()
+      card.appendChild(el('span', 'end-heart', '♥'))
+      card.appendChild(el('p', 'end-title', ENDING.title))
+      card.appendChild(el('p', 'end-text', ENDING.text))
+      goBtn.classList.add('show')
+      setTimeout(() => burst(card, 22), 300)
+    }
+
+    // mulai setelah judul sempat muncul
+    setTimeout(show, 700)
+  <\/script>
+</body>
+</html>
+  </script>
+
+  <!-- =====================================================================
+       HALAMAN 5 - Hati bersarang (dari kode turtle) + kelopak jatuh
+       ===================================================================== -->
+  <script type="text/plain" id="page5">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    *,
+    *::after,
+    *::before {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-color: #1a0912;
+      --rose: #ff9ec6;
+      --rose-soft: #ffc2da;
+      --rose-pale: #ffe3ee;
+      --glow: #ff7eb3;
+      --u: clamp(4.6px, 1.3vmin, 10px);
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--dark-color);
+      color: var(--rose-pale);
+      font-family: 'Courier New', Courier, monospace;
+      overflow: hidden;
+    }
+
+    .night {
+      position: fixed;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 100%;
+      filter: blur(0.1vmin);
+      background-image:
+        radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+        radial-gradient(ellipse at bottom, var(--dark-color), rgba(255, 150, 195, 0.28)),
+        repeating-linear-gradient(
+          220deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          189deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          148deg,
+          rgb(0, 0, 0) 0px,
+          rgb(0, 0, 0) 19px,
+          transparent 19px,
+          transparent 22px
+        ),
+        linear-gradient(90deg, rgb(255, 214, 230), rgb(250, 178, 208));
+    }
+
+    /* ---------- kanvas hati ---------- */
+    #heart {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      transform-origin: 50% 47%;
+    }
+
+    #heart.beat {
+      animation: beat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      14%      { transform: scale(1.035); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.025); }
+      70%      { transform: scale(1); }
+    }
+
+    @keyframes typing {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes fadeup {
+      from {
+        opacity: 0;
+        transform: translateY(calc(2 * var(--u)));
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ---------- tombol ---------- */
+    .actions {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 3vh;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: calc(2.4 * var(--u));
+      opacity: 0;
+      animation: fadeup 1.2s ease 3.4s forwards;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .btn {
+      border: none;
+      min-width: 11.5em;
+      height: 3.4em;
+      padding: 0 1.6em;
+      border-radius: 3em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: #2b1020;
+      cursor: pointer;
+      transition: all 450ms ease-in-out;
+      font-family: inherit;
+      font-size: clamp(13px, calc(2.2 * var(--u)), 17px);
+    }
+
+    .sparkle {
+      fill: #f2b5cf;
+      transition: all 800ms ease;
+    }
+
+    .text {
+      font-weight: 600;
+      color: #f2b5cf;
+    }
+
+    .btn:hover {
+      background: linear-gradient(0deg, #ffb7d5, #ff6fa5);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, .4),
+        inset 0 -4px 0 0 rgba(0, 0, 0, .2),
+        0 0 0 4px rgba(255, 255, 255, .2),
+        0 0 180px 0 #ff7eb3;
+      transform: translateY(-2px);
+    }
+
+    .btn:hover .text {
+      color: #fff;
+    }
+
+    .btn:hover .sparkle {
+      fill: #fff;
+      transform: scale(1.2);
+    }
+
+    .btn--ghost {
+      min-width: 0;
+      background: transparent;
+      box-shadow: inset 0 0 0 1px rgba(255, 194, 218, .45);
+    }
+
+    /* ---------- pesan penutup ---------- */
+    .closing {
+      position: fixed;
+      left: 50%;
+      top: 46%;
+      z-index: 4;
+      width: min(86vw, 26em);
+      padding: 1.4em 1.6em;
+      text-align: center;
+      border-radius: 1.4em;
+      background: rgba(26, 9, 18, .8);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 0 0 1px rgba(255, 194, 218, .35), 0 0 40px rgba(255, 126, 179, .35);
+      color: #ffd6e7;
+      font-size: clamp(13px, calc(2.4 * var(--u)), 19px);
+      line-height: 1.8;
+      text-shadow: 0 0 10px rgba(255, 126, 179, .5);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(.96);
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    .closing.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .closing p + p { margin-top: .5em; }
+    .closing .sign { display: block; margin-top: 1em; color: var(--rose-soft); }
+    .closing .tap { display: block; margin-top: .8em; font-size: .7em; opacity: .6; }
+
+    /* ---------- kelopak jatuh ---------- */
+    .petals {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -6vh;
+      left: var(--l);
+      width: var(--s);
+      height: calc(var(--s) * .8);
+      opacity: .85;
+      will-change: transform;
+      background: linear-gradient(135deg, #ffe9f2, #ff9ec6);
+      border-radius: 150% 0 150% 0;
+      animation: fall var(--t) linear var(--d) infinite;
+    }
+
+    @keyframes fall {
+      0%   { transform: translate3d(0, -6vh, 0) rotate(0); }
+      100% { transform: translate3d(var(--x), 112vh, 0) rotate(var(--r)); }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .petal { animation-duration: 60s; }
+      #heart.beat { animation: none; }
+    }
+  </style>
+  <title>&#10084;</title>
+</head>
+<body>
+  <div class="night"></div>
+  <div class="petals"></div>
+  <canvas id="heart"></canvas>
+
+  <div class="closing" id="closing" role="note"></div>
+
+  <div class="actions">
+    <a href="#" class="btn btn--ghost"
+       onclick="parent.postMessage('prev', '*'); return false;">
+      <span class="text">Kembali</span>
+    </a>
+    <a href="#" class="btn" id="replay">
+      <svg height="24" width="24" fill="#FFFFFF" viewBox="0 0 24 24" class="sparkle">
+        <path
+          d="M10,21.236,6.755,14.745.264,11.5,6.755,8.255,10,1.764l3.245,6.491
+          L19.736,11.5l-6.491,3.245ZM18,21l1.5,3L21,21l3-1.5L21,18l-1.5-3L18,18
+          l-3,1.5ZM19.333,4.667,20.5,7l1.167-2.333
+          L24,3.5,21.667,2.333,20.5,0,19.333,2.333,17,3.5Z">
+        </path>
+      </svg>
+      <span class="text">Gambar Ulang</span>
+    </a>
+    <a href="https://open.spotify.com/playlist/2pE6BaLQpC3LI40Y257F76" target="_blank" rel="noopener noreferrer" class="btn">
+      <svg height="22" width="22" viewBox="0 0 24 24" class="sparkle">
+        <path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
+              fill="none" stroke="#f2b5cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span class="text">Buka Playlist</span>
+    </a>
+  </div>
+
+  <script>
+    // ====== UBAH DI SINI (pesan penutup setelah hati selesai) ======
+    const CLOSING = [
+      'Terima kasih sudah jadi kamu.',
+      'Janji ya, tahun depan kita rayakan lagi.'
+    ]
+    const SIGN = '- dari aku, untukmu 💗'
+    // ================================================================
+
+    const cl = document.getElementById('closing')
+    CLOSING.forEach((t) => {
+      const p = document.createElement('p')
+      p.textContent = t
+      cl.appendChild(p)
+    })
+    const sg = document.createElement('span')
+    sg.className = 'sign'
+    sg.textContent = SIGN
+    cl.appendChild(sg)
+    const tp = document.createElement('span')
+    tp.className = 'tap'
+    tp.textContent = 'ketuk untuk menutup'
+    cl.appendChild(tp)
+
+    let clTimer = 0
+    let clHide = 0
+    function showClosing() {
+      clearTimeout(clTimer)
+      clearTimeout(clHide)
+      clTimer = setTimeout(() => {
+        cl.classList.add('show')
+        // memudar sendiri supaya hatinya terlihat lagi
+        clHide = setTimeout(() => cl.classList.remove('show'), 9000)
+      }, 700)
+    }
+    function hideClosing() {
+      clearTimeout(clTimer)
+      clearTimeout(clHide)
+      cl.classList.remove('show')
+    }
+    cl.addEventListener('click', hideClosing)
+
+    // kelopak jatuh
+    const petals = document.querySelector('.petals')
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('span')
+      p.className = 'petal'
+      p.style.setProperty('--l', (Math.random() * 100).toFixed(1) + 'vw')
+      p.style.setProperty('--s', (8 + Math.random() * 10).toFixed(1) + 'px')
+      p.style.setProperty('--t', (9 + Math.random() * 8).toFixed(1) + 's')
+      p.style.setProperty('--d', (-Math.random() * 14).toFixed(1) + 's')
+      p.style.setProperty('--x', ((Math.random() - 0.5) * 30).toFixed(1) + 'vw')
+      p.style.setProperty('--r', (360 + Math.random() * 540).toFixed(0) + 'deg')
+      petals.appendChild(p)
+    }
+
+    // ---------- hati bersarang (versi kanvas dari kode turtle) ----------
+    const cv = document.getElementById('heart')
+    const ctx = cv.getContext('2d')
+    const LAYERS = 15      // jumlah hati bersarang
+    const STEPS = 100      // titik per hati (satu putaran penuh)
+    const DURATION = 5500  // lama menggambar (ms), sama di semua layar
+    const INNER = [255, 61, 129]    // warna hati terdalam
+    const OUTER = [255, 214, 231]   // warna hati terluar
+
+    let W, H, dpr, k, ox, oy
+    let layer = 1, j = 0, raf = 0, last = 0, acc = 0
+
+    function heart(n) {
+      const x = 15 * Math.sin(n) ** 3
+      const y = 12 * Math.cos(n) - 5 * Math.cos(2 * n)
+              - 2 * Math.cos(3 * n) - Math.cos(4 * n)
+      return [x, y]
+    }
+
+    function pt(l, idx) {
+      const [x, y] = heart(2 * Math.PI * idx / STEPS)
+      return [ox + x * l * k, oy - y * l * k]
+    }
+
+    function colorFor(l) {
+      const t = (l - 1) / (LAYERS - 1)
+      const c = INNER.map((v, i) => Math.round(v + (OUTER[i] - v) * t))
+      return `rgb(${c[0]},${c[1]},${c[2]})`
+    }
+
+    function setup() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      W = innerWidth
+      H = innerHeight
+      cv.width = W * dpr
+      cv.height = H * dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.lineJoin = 'round'
+      ctx.lineCap = 'round'
+      ctx.lineWidth = Math.max(1.5, Math.min(W, H) * 0.003)
+      k = Math.min(0.9 * W, 0.72 * H) / 450
+      ox = W / 2
+      oy = H * 0.47 - 30 * k
+    }
+
+    function seg(l, idx) {
+      const a = pt(l, idx)
+      const b = pt(l, idx + 1)
+      ctx.strokeStyle = colorFor(l)
+      ctx.shadowColor = 'rgba(255,126,179,.8)'
+      ctx.shadowBlur = 8
+      ctx.beginPath()
+      ctx.moveTo(a[0], a[1])
+      ctx.lineTo(b[0], b[1])
+      ctx.stroke()
+    }
+
+    function redraw() {
+      ctx.clearRect(0, 0, W, H)
+      for (let l = 1; l <= LAYERS; l++) {
+        const last = l < layer ? STEPS : (l === layer ? j : 0)
+        for (let i = 0; i < last; i++) seg(l, i)
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(now - (last || now), 50)
+      last = now
+      acc += dt * (LAYERS * STEPS) / DURATION
+      while (acc >= 1 && layer <= LAYERS) {
+        seg(layer, j)
+        j++
+        if (j >= STEPS) { layer++; j = 0 }
+        acc--
+      }
+      if (layer <= LAYERS) {
+        raf = requestAnimationFrame(tick)
+      } else {
+        cv.classList.add('beat')
+        showClosing()
+      }
+    }
+
+    function start() {
+      cancelAnimationFrame(raf)
+      cv.classList.remove('beat')
+      hideClosing()
+      layer = 1
+      j = 0
+      last = 0
+      acc = 0
+      setup()
+      ctx.clearRect(0, 0, W, H)
+      raf = requestAnimationFrame(tick)
+    }
+
+    addEventListener('resize', () => {
+      setup()
+      redraw()
+    })
+
+    // ketuk hatinya untuk membaca pesannya lagi
+    cv.addEventListener('click', () => {
+      if (layer > LAYERS && !cl.classList.contains('show')) showClosing()
+    })
+
+    document.getElementById('replay').addEventListener('click', (e) => {
+      e.preventDefault()
+      start()
+    })
+
+    start()
+  <\/script>
+</body>
+</html>
+  </script>
+
+  <!-- =====================================================================
+       PENGATUR HALAMAN
+       ===================================================================== -->
+  <script>
+    // Ambil isi tiap halaman dari blok di atas
+    const PAGES = [1, 2, 3, 4, 5].map((n) =>
+      document.getElementById('page' + n).textContent
+        .replace(/<\\\/script/g, '</script')
+        .replace(/<\\!--/g, '<!--')
+    )
+    const load = (frame, i) => { frame.srcdoc = PAGES[i] }
+
+    // Urutan halaman: 1 -> 2 -> 3 -> 4 -> 5
+    const stage = document.getElementById('stage')
+    let current = -1
+    let busy = false
+    let pending = null
+    let frame = null
+
+    // Pindah ke halaman nomor i (dir = 1 maju, -1 mundur)
+    function go(i, dir) {
+      if (i < 0 || i >= PAGES.length || i === current) return
+      // klik saat transisi tidak hilang: disimpan lalu dijalankan setelah selesai
+      if (busy) { pending = [i, dir]; return }
+      busy = true
+
+      const old = frame
+      const next = document.createElement('iframe')
+      next.className = 'pg'
+      next.style.setProperty('--dx', (dir >= 0 ? 3 : -3) + 'vw')
+
+      let started = false
+      const start = () => {
+        if (started) return
+        started = true
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          next.classList.add('in')
+          if (old) old.classList.add('out')
+          setTimeout(() => {
+            if (old) old.remove()
+            busy = false
+            if (pending) { const p = pending; pending = null; go(p[0], p[1]) }
+          }, 1350)
+        }))
+      }
+
+      next.addEventListener('load', () => {
+        try {
+          const d = next.contentDocument
+          // tombol berupa tautan: beri peran tombol + penanda fokus + hormati reduced-motion
+          d.querySelectorAll('a[href="#"]').forEach((a) => a.setAttribute('role', 'button'))
+          const st = d.createElement('style')
+          st.textContent =
+            'a:focus-visible{outline:2px solid #ffc2da;outline-offset:4px}' +
+            '@media (prefers-reduced-motion:reduce){.petal{animation-duration:60s !important}}'
+          d.head.appendChild(st)
+          // panah keyboard juga bekerja saat fokus ada di dalam halaman
+          next.contentWindow.addEventListener('keydown', onKey)
+        } catch (err) { /* abaikan */ }
+        start()
+      }, { once: true })
+      setTimeout(start, 1500)
+
+      stage.appendChild(next)
+      load(next, i)
+      frame = next
+      current = i
+    }
+
+    // Maju / mundur satu halaman (menghitung dari tujuan yang sedang antre bila ada)
+    function step(dir) {
+      const base = pending ? pending[0] : current
+      go(base + dir, dir)
+    }
+
+    // Panah kiri / kanan untuk pindah halaman
+    function onKey(e) {
+      if (e.key === 'ArrowRight') step(1)
+      else if (e.key === 'ArrowLeft') step(-1)
+    }
+    addEventListener('keydown', onKey)
+
+    // Tombol di dalam halaman mengirim pesan 'next' atau 'prev'
+    addEventListener('message', (e) => {
+      if (!frame || e.source !== frame.contentWindow) return
+      if (e.data === 'next') step(1)
+      else if (e.data === 'prev') step(-1)
+    })
+
+    go(0, 1)
+  </script>
+
+  <!-- =====================================================================
+       DATA IKON TAB (tidak perlu diedit)
+       ===================================================================== -->
+  <script>
+    const ICON = 'data:image/png;base64,' +
+      'iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAAAAXNSR0IArs4c6QAAHVxJREFUeF7tnQmY' +
+      'XFWVx//nVXdnhQRGdhCSqspCFESWYVEcNocdQbtr7UxgJIggy4giLtAO+gHqsAjiyCKY7ldV3WFAjSTg' +
+      'iitGIARIMKSqEhYBCQokpCG91DvD63QkQrq7lvNuvdd93vfx8fFx7/+c+7/31/WWuxD0UgfUgcA6QIHN' +
+      'XBNXB9QBKMA6CNSBADugAAe48zR1dUAB1jGgDgTYAQU4wJ2nqasDCrCOAXUgwA4owAHuPE1dHVCAdQyo' +
+      'AwF2QAEOcOdp6uqAAqxjQB0IsAMKcIA7T1NXBxRgHQPqQIAdUIAD3HmaujqgAOsYUAcC7IACHODO09TV' +
+      'AQVYx4A6EGAHFOAAd56mrg4owDoG1IEAO6AAB7jzNHV1QAHeagxk46t2R0PjAeTgvQTe0yHsQcAeAO8J' +
+      '0J4AJgN4E8CGrf75GxirADxJhJXUSytaFobX69B6twNdzSsnl8Y3ziEO7QvmOSDMhoOdQdiOgO0ZtD3A' +
+      'kwBsAuF5MJ4D8fME/IVBf3H/TdT/WEv7rLXq72YHxjTAC1ofm9TkTD6KwMcx+KMAzRIaGE8AWMLESzZM' +
+      'XP/7c245qE9IN1AyXc0cKo1be7jlOMcz4XgABwiNuQJAPwU7P7X6en/RsnDOxkAZI5jsmAP4jnlrx0/s' +
+      'K53HoFMBPlLQyyGkqJuBe0Jwrmqxo096H6/+EbrSa2Y67HwBoObBX1RPk2LC7yzGojcaQ98+885pmzwN' +
+      '5jPxMQMwg6kzXWwF42sA9qpLPxAWk+NcE8vM+E1d4nscNNtaPIgYl4P5ZKFf2kozdm+3v9RihxcQiCut' +
+      'HMTyYwLgTGvhaMvhawHa3x+dREuZ6HOJjum/9Uc+tWWRbV39r+RYVwE4qjYlodqEx5npvxJ2+BdCir6V' +
+      'GdUA51pXzwZb3wLjRF/2AOOHaKBL4wvCq32Z3whJ5WL5MBroGwDO8Gn+S2A5n423z/izT/OrOa1RC3Au' +
+      'XZgLxvcBhGp2yVuBfhDfavXgipaF0Ze9DSWj3tWc38kZh6+C6WwADTKqnqmUQDgr3hFZ4FmEOgqPSoA7' +
+      '0/mrmenSOvpaTej1TDw30RH9cTWVTdXJposnEbMNYIqpmBJxGHRVwg5/UULLTxqjCmD3DfOEvpI7uPx6' +
+      'Szdy3zNdu8sLz1561ANH9Y9c2FyJ781/uHHKxqnfBOFCc1HFI939ZmMoNZreVI8agDOJp95jWaH7ABwo' +
+      '3u2GBd3PIo7TeGoqs/erhkNvM5ydfGaHEPXdD+BgP+RTYw6POE7p+GR25t9q1PFF9VEB8MAAs/oeAiPs' +
+      'C1dlkiggRCfV+wVXJrF2lmU5iwGeJtMsX6gUStx4iF/+QNbiSOABdm/ttu+e+msCDqvFCJ/WfdVy6NSW' +
+      'bPh39civK5H/iGOR+0y+fT3iexzz9+snvXZU0GfJBR7gXCpvA5T0uLPrKd8HwidNv0XNJYspEP8gAG/x' +
+      'q+4bBnUk7HBr1QI+qBhogLPJwiVE+KYPfPQ8BQLmx+zIrZ4HApBLF84H40YTseodg4BLYnbkf+qdR7Xx' +
+      'AwtwJr3mOIsd96WVVW3jA1aPmfk/Eplou5d5d6YKZzNwi5cxfKbtEPOJsUzUfUkXuCuQAA/MsHJCD5mY' +
+      'KO+zHnUYSCbsSKcXeWWT+VYicm+bAzkuavBkI0J0YL1fGFaTfyA7KpcsPATCQdU0eDTUIcLpsY7IDyXb' +
+      '0pkufpyZ75LUDJQW4+F4JhK4z2SBAzibKpxOwN2BGhzSyRJ6QM4BUnN8u1LF9zvE7me4cdKpBknPiz+M' +
+      'Xrc/UAC3tbE1K19019TO9NqYAOgXrN6eA2pdzO7ukuE0jVsJ4L0BaLPHKfKqVdHInLY2cjwOJCYfKIA7' +
+      'U/k0gzx9iSPmrAkhokXxjvCptYTqTBV+wsBJtWiMqrpM6Xgm7E7HDcQVKIBzqcIzhn4pXgXRz9nhxSFY' +
+      'TyLU+3J3aNyL7hzaXGvhfcw8ndjaF2D3TmA/AB+sV28TcGnMjrhL+iq+ssnipUR8dcUV5Sr8gYGVFvAU' +
+      'mP7MDSi4L5K6motTMI53cpjf43pLoGMZOMbIhBJCMd4Ricg10VulwADcmSp+isHf9dYOvAaiNqtn+k0t' +
+      'C6lUbqyudCFSAqeJKQXAdOc7THxMoiP6QLn5uuU6k6uPZLJ+VYfPcCsB6uBS34JEbtYL5ebszrib2j31' +
+      'Yga+DGC7cutVVY7wqXhH5HtV1TVcKTAA59KFZeCBTdE8uQi4p+SU5tc6yT2Xyh8KwvnYDLOhi1/hUun9' +
+      '5QLRkcrv2QB6HMAOhhIEGLfB4u/GO6LLaom5oLWwc5PDtwPkbtvj1fVI3I4E4itHIAAeXGnk2WJ3L9aK' +
+      '5lKFEwDcAWAXr0bZ1roMPLjr888dOdIyxIFlgd1T/2jwtv8FJk5VeocwnGcD+5uliu4MvM965W2vhV3m' +
+      'tkfWeaUvpRsIgLPJwjyiARjkL6ZPxzNhT27N75m3dmpPb+kGEObKJ74tRb4+bkcvHi5WZ6p4E4PPM5IP' +
+      '0e0TmvouPu37s173Ip6XUz4J3Bqzox1e5C2pGQiAc6lCDkBMsuEDWkzXxjNhz/6Kb8k3m86fSqDbwNhJ' +
+      'vA3vEGTLOTTRPmPptuJ0pgpHMGBiZdNLxJSOZcI/97q9nenitcw87B+t6nLgTNyOGnwMqi5L3wM8eLvk' +
+      'LmwX3cKFmH/25xmR40198+ua+9QeTink7pLo8TdsWh6zp7tvbv9pW1V3k3WnqbBCcPP6oUZcvtfCh0zd' +
+      'fg7ODVgM4N+rQ2DIWq/F7PCOft+e1vcAdyXyhzkW/UG4czY1hfr2PGPB7L8L6w4rN/gs774tnuNl3G2t' +
+      'XMql8p8G6DtexgXh8Sar7+g6+fosgAmS7WOLDk60hx+W1JTW8j3AuWTxXBDfLNtwvjpuRy+T1SxPbfP2' +
+      'NP2/BPgD5dWoohTh5QlN/eEtz54Dz+J9Jfc8oalVqJVb5ZF+8NFpO+qeG2X88mQjQ+Kz4x3R24w3poKA' +
+      'vgc4m863EdMVFbRpxKJWY2i3ljun/XXEgh4V6Ejlt28Auc+H3k2e3+r5PpcqfBvAZzxqjiv7x16r+9i5' +
+      '7ft3exhjWOn29NO7NXJ/2d+Vy8zzy3E78vUyy9almO8BzqUK/wvgHEF3HorbkUME9aqSGpyDvOKtT017' +
+      'VyUwcqU+i7BvfynUYFklN45X+2M/a/X2zKl1TvbIzRm5hPgqNcZN8UzEyz98IzdqhBK+B7gzVbibgdNr' +
+      'bumgQC1TD6Vy2KKTSazZz7Ic943xeGltV4+Ae8HcxETHeaE/cNSqhUPi7RH3D0Tdr85U4fMMXCOYSGfc' +
+      'jsQF9cSlfA9wLlV4EMChUi0nxtGxTMSdQuiLqzNVPIvhziwK3sWgVMIOZ/ySeTZVPIbAkp+ufhu3IwZO' +
+      'sKzewQAAXFwjuqVpiGb6beeFbKrYTuB09d1oviYDtybsyHzzkYeOuHmnFkvuCFfG6ngm4vFnv9ocDADA' +
+      'hV4AjbU18+3akyZNnHTKLbu/IaUnobP4hPy4Df9CfwIPrGwKwvXE+kmvHei3LVkH37ZLboa/IW5HROcf' +
+      'SHduAAAubpTc+6rX6p5cz7elQ3WgnVyzd4gc91lysnQnC+uttyzar6U97H539dU1+GJQctrmxrgd8Xbl' +
+      'U40OBgDgQhHA9Brb+Y/qJXbCqcyMNVJ6kjq5dOEcMNy37r69CPSfMTvsnvrou8td1ukw8oKJFeJ2JCqo' +
+      'Jy7le4CzqcIfZE9d4MPidtRdjeO7a3DaqPsrvK/vkhtIaNvTNP2Sa1ei+CHHYrFD090zqhIdkQ/7pX3b' +
+      'ysP3AOeShXtA+JiciXxe3I4Kz+ySy27wOJOKFufLRR9eabiFEqZyGC5ONlm4gAg3SOVCoLtidrhZSs8L' +
+      'Hf8DLDyRg4D7YnbEXavr26szVVzI4E/4KUEGsgk74usjbHKpgvsJyd16R+bSiRy1+5hL5b8K0OW1K/1D' +
+      'oXfSpIk7+O1N9NbtG3ihZTlP+WabV0JPHxqmtXbs86JgP4hKdTU/N8Fp6nFfYEnOONOplLX2kheraJjx' +
+      'uUQm8q1ac/Oyfi5V+BqAL3kZo1xtYmqLZcJfLbd8PcrlUsUvAHyVZGxm/mQiE/X1JJsA3ELnDwXInY0l' +
+      'eW0oceM+fj4fdtH8FyZ2d7/hvlHdXbLhlWoR8OJ2r/C0E5dEeyqta6p8V3N+J6eJngYwUTIml/iDiVz0' +
+      'UUlNaS3fAzz4Ztbdm8jdYlTyun9VNHyiqQX91STuh32wGYh7dRZTNZ68s467oH9mofhLYnxEQm8rjRfi' +
+      'dmQPYU1xOd8D7LY4lyq4+2HNE2+9oS11qs178I+X+8tSn1MTArBHcmeqcAMDF1Tr8ZD1CLfEOyKSq+DE' +
+      'U3QFAwGwlwdvMfj8hB31dqeKGrqunmcgM+PCRCbiriX25ZVN5c8j0E1eJEcOnxrLRhd5oS2pGQiAB58H' +
+      '3Z0eJN8wbuVj/XboGKkzBxb/E60z/kaa0NPPvHO9dtgYzhf3zqQrXfwGMy4Zyb8q/3+v1duzXcvCOe48' +
+      'fF9fgQB482108X6AP+qVm+7G7n3gC9J29C9exahWN5cs/MDc1rSDWRLdHu8If7LanL2q19VafC87fCMD' +
+      'NZ0JNWx+hMXxjkggzosKDsDJ/GkgEj0Td5udyHyHBf52S2bGcq8GYaW6A6c9yL+JHzYNv72B7UoWDnTc' +
+      'Z10De2wz0cmJjvC9lfZTPcr7GmD3VmlhM6wtxpSain8iUweJEV6Gg3sdwjJYWNmwadITwK6v1KOT3Jil' +
+      'xuIyIjPLDZnxcKgvLLaJQqWe9Yx7ZucGLu0Li+dYDg51gGMI2LlSnWrKM2hpqHf6EVvqNi+E4+etZX0B' +
+      '8OZPAauPsNBwuMPOfgTagQgTmdHIW71oY8IUi+s50Z/7ANrIhG5i3sggybWnw9/VEXYGI1zNoKy8DhXe' +
+      'Or3Bs6Ns3pkPATsCPBlkTQQ7kwESW/9dadvd0xIBDOys6f5yMNhixiYi2gRgHYiWE/NS6qUVLQvD6yvV' +
+      'ly5fV4DdfZKJrFb3+EgiOoDBu0k3UPXUAQ8ceImAR8my7ir19S4p91A5D/Koz2ck981qI6wkg93vd7O9' +
+      'aJhqqgOGHFhBwLda7PCCetxqG/8Fvmvumv36S477fa0+kxMM9aqGGWsO8HKLQ+e0ZKb/yWTLDQLMlE0W' +
+      'P0OEKyVOWncP/jGYvMk+0VgBdYDB3WB8JZGJXmeqCUYY6GpeN9lp3HAdwPNA1GCqcRpHHaiDA+5716zV' +
+      'O31uy0IqeR3fc4DddZrc1HO1J/NVvXZH9dWBKh1g5tsTmajnE2E8Bdj9PDR79ZoLmfjaKn3QaupAUB1g' +
+      'Znze63XnngLclSqc7gCdkvs6B7U3Ne8x6YDjEE5KdkTu86r1ngHszll1HHaPMBHbEtYrE1RXHfDQgSfX' +
+      'b3jt4HMWHeTJYQKeAZxLFq4H4UIPjVFpdSAQDni5hZMnAP9fcs3eveS485aNzF8NRC9qkmPXAcbTCOEU' +
+      'L05x9ATgXLp4M5jPHbs9pi1XB/7ZAWZcmchEJHdXHQggDnBbW5s1K596CSDpPax0TKgDAXaAH7MaG45v' +
+      'uXPaXyUbIQ5wV3LtBxwq+XonP0kDVUsdKNOBV4kpHcuEF5dZvqxi4gBLH29RViu0kDoQAAeIrCtjHdNF' +
+      'b6NFAf7eKQ9PnDJlyi1gSgXAT01RHTDrAPOieCYquhWQKMDu+l7LalgM8MFmndFo6kAAHCA8HO+IiLIh' +
+      'CnBX81N7cFPojwzsGQA7NUV1wLQDK+N25H2SQUUBzsbX7kOh/icA8vsp85IeqpY6UK4D+V2ef27fox44' +
+      'qr/cCiOVEwW4Pb1qZgM3LCdg/EiBy/z/rzHzJRPHl7pe7wlNCZVINN8yc/BlMQrhWcnEuKQbLGztJ1Pp' +
+      'Tfe/LSskuDcYrVr3ivOBCwTPmRIFIpNYO8uyBj4hiQBMoOUlZ8Jxyezuf5McrKNBK5cquHsaiF1xOyI6' +
+      'FsQSq6OQO6dhdj7dw4DQGnZe9WZjwwFn3jnN3SBP5BLtNHmA8eDESROP9fNZviK9UIWIAlyFaRVWGTxz' +
+      '+O8AJlRYdYjiCrCMj6NARQH2vhMV4Bo9Jugv8FAWKsA1Dq4yqivAZZg0XBEFeGh3FOAaB1cZ1RXgMkxS' +
+      'gKszSQGuzrdKainAlbi1jbL6C6y/wDUOoZqqK8A12Tew1lHfQg/hof4C1zi4yqiuAJdhkt5CV2eSAlyd' +
+      'b5XUUoArcUtvoStySwGuyK6qCivAVdn2diW9hdZn4BqHUE3VFeCa7NNn4OHs01/gGgdXGdUV4DJM0mfg' +
+      '6kxSgKvzrZJaCnAlbukzcEVuKcAV2VVVYQW4Ktv0Gbgc2xTgclyqrYwCXJt/+h14GP8U4BoHVxnVFeAy' +
+      'TNJn4OpMUoCr862SWgpwJW5t8xlYF/QPZaECXOPgKqP6mFvQn5tbnIESL5dbAA3dUmeIgaZb6pRBYA1F' +
+      'xuSWOpuPFHUeBWjHGrzTqurAaHXA35vadc1buyv3lX7LQGS09oC2Sx2owQF/byvb1fzcjk5T7z0AH1lD' +
+      'I7WqOjBaHXgobkcOkWyc6KZ2i0/Ij3t9R7qRgbMlk1QtdWA0OECgu2J2uFmyLaIAu4llU/mzCHS7ZJKq' +
+      'pQ6MAgf6CfhSzI58Q7It4gDbydXTG8hyNy0W15ZsuGqpA4YdeN5yuLklG31QMq44ZAymzmRxFQgzJBNV' +
+      'LXUgyA4w8GDCjhwu3QZxgN0Ec6ni5W8Jt7kwSyeseupAIB0guijeEb5BOndPAOtqXrljqWncMgL2lk5Y' +
+      '9dSBwDnAWG2FGo5vad9nrXTungC8+WVW4UoCfRFgSzpp1VMHAuWAR7++rgeeAdyefnq3Rqf/AX0WDtRQ' +
+      '02TlHVi5fsNrh5yz6KA35KU9BHjzs/Dqk0HWXWCM8yJ51VQHfO0Ac7/DODaZjf7aqzw9+wV2Ex54I51a' +
+      'cy7A3/GqAaqrDvjUAQbzefFM9Lte5ucpwG7id8z71fiJfXtdw8AFXjZEtdUBPzlAwK0xOzLf65w8B9ht' +
+      'QFfzuslO44briDBP7rBkr61RfXWgOgcY6Az1hlMtC6lUnUL5tYwAvDkdps702suYna8AGF9+ilpSHQiG' +
+      'A0ToYcaVcTvydVMZGwR4c5NyyfxpIPoBgCmmGqlx1AHvHeBXLArFWzqm/8z7WG9HMA7wwC313Kf2KJVC' +
+      'nyfgdAB7mWywxlIHZB2gtYDTboWcW1oWzHxeVntktboAvPm5mEMYv2YPx8EZgHMMwTqQwbuNnLKWUAfq' +
+      '7sBLBDzKjHsaYd3/8cz0Z+qVUd0A3rrBbW1szSysPsJCw+EOO/sRaAciTGRGIwDRCeDupPJ6mS0Zl4DD' +
+      'JPXUl6Hc5KXM2EREmwCsA9FyYl5KvbSiZWF4vWQfVKPlC4CHtG7gO3LRqaZhQ9WxesMNknr10nKaiv2S' +
+      'sdWXbbsZs8MWgVjSa0ktXwPsNlS3T912d6sv6ovrgAIs+efQoJYCrAArwAaBkw6lACvACrA0VQb1FGAF' +
+      'WAE2CJx0KAVYAVaApakyqKcAK8AKsEHgpEMpwAqwAixNlUE9BVgBVoANAicdSgFWgBVgaaoM6inACrAC' +
+      'bBA46VAKsAKsAEtTZVBPAVaAFWCDwEmHUoAVYAVYmiqDegqwAqwAGwROOpQCrAArwNJUGdRTgBVgBdgg' +
+      'cNKhFGAFWAGWpsqgngKsACvABoGTDqUAK8AKsDRVBvUUYAVYATYInHQoBVgBVoClqTKopwArwAqwQeCk' +
+      'QynACrACLE2VQT0FWAFWgA0CJx1KAVaAFWBpqgzqKcAKsAJsEDjpUAqwAqwAS1NlUE8BVoAVYIPASYdS' +
+      'gBVgBViaKoN6CrACrAAbBE46lAKsACvA0lQZ1FOAFWAF2CBw0qEUYAVYAZamyqCeAqwAK8AGgZMOpQAr' +
+      'wAqwNFUG9RRgBVgBNgicdCgFWAFWgKWpMqinACvACrBB4KRDKcAKsAIsTZVBPQVYAVaADQInHUoBVoAV' +
+      'YGmqDOopwAqwAmwQOOlQCrACrABLU2VQTwFWgBVgg8BJh1KAFWAFWJoqg3oKsAKsABsETjqUAqwAK8DS' +
+      'VBnUU4AVYAXYIHDSoRRgBVgBlqbKoJ4CrAArwAaBkw6lACvACrA0VQb1FGAFWAE2CJx0KAVYAVaApaky' +
+      'qKcAK8AKsEHgpEMpwAqwAixNlUE9BVgBVoANAicdSgFWgBVgaaoM6inACrACbBA46VAKsAIcEICLGwGe' +
+      'JAWA1RjareXOaX+V0quXjgL8bue75q3d1ekrvSjYJxvjdmQ7QT1xKRJXFBbMpQsFMMJSsg7hhGRH5D4p' +
+      'vXrpKMDvdj6XKpwAYLFgnxTidiQqqCcu5X+AU4XfAzhcruV0WdwOXy2nVx8lBfjdvmfT+S8S09eleoQJ' +
+      'v0t0RD4speeFju8B7kwV7mbgdMHGd8btSFxQry5SCvC7be9MFRcy+BNSHUKgu2J2uFlKzwsd3wOcS+dv' +
+      'BtO5go3fhBDtH18QXi2oaVxKAf5ny+1kMRoifhzAeLHOYNwUz0Q+I6bngZDvAe5MFq9g4jbhtq+wensO' +
+      'bFk4p1dY15icAvy21V3NK5ucpnHLAMwR7oAvx+2I2C25cG4Dcv4HOJE/hS36sXzj+fq4Hb1YXteMogL8' +
+      'ts+5ZOFGEM73wPkT43ZkiQe6YpK+B3jwr+vrAJrEWr1FiHFbb6j7ornt+3eLa3ssqAADPzpr1XZv9ISu' +
+      'J9BZHtj9ptXbM9Xvd2m+B9jtmFy6cC8YJ3rQSa7kcwQkYnbEfdsdmGusA5xN5/+NmGwAu3vRaQT8OGZH' +
+      'TvNCW1IzGAAni+eC+GbJhm9D6ykGfmOBf+OUSr9M5Ga94HG8muTHGsB2cs3eFkpHEuhIAEeCMKMmA0eo' +
+      'TMD8mB251csYEtqBADgbX7U7hRqel2iwaqgD5TjQFOp7zxkLZv+9nLL1LBMIgAduo1P55QDtX0+zNPaY' +
+      'ceCRuB05KAitDQzAnaniWQy+PQimao7BdoCZ5yYy0fYgtCIwADOYOlPFFQD2DYKxmmNQHaDlcTt8QFCy' +
+      'DwzArqFdifxHHIseCIq5mmfwHGDLOTTRPmNpUDIPFMADz8LJwj0gfCwoBmuegXIgcPPkAwew+zkhRE4e' +
+      'QGOghoYm628HCD19aJjW2rGP5Hpiz9scOIAHfoXTxTPB/H3P3dEAY8YBBqUSdjgTtAYHEuDBz0rXAXRR' +
+      '0AzXfP3nABFfE+uIfsF/mY2cUWABbmtja/bqwn1MdNzIzdQS6sBQDvBPYnbkVAJxED0KLMCu2QtaH5vU' +
+      '5Ex6CMDsIJqvOdfZAcLjVs+4Q1sW7vVmnTOpOnygAXZbPbCRWX9pMRiB+XZXdW9pRUkHljmOdWIyO/0l' +
+      'SVHTWoEH2DVs0fwXJnZ3v+G+gPD96hHTHazxtunAj95sDMXPvHPapqD7MyoA3tIJncnCfzPhK0HvFM3f' +
+      'Mwfe2twFX4tlIpd7FsGw8KgC2PUul8w3g2iB6N5IhjtFw3niwCYwx+OZ6I88Ua+T6KgD2PUxG1+7D0Kl' +
+      'awhoqZOvGtY/DjAIndwfuiyRm/a0f9KSyWRUArzFmmxr8SBy+HoAR8jYpSpBcoAJvw45zkUtmRnLg5R3' +
+      'JbmOaoC3GJFLFU8G2N3MXXrXwkq81rLmHFhBTJfGMmHJUxrMZV9BpDEBsOuHuxwx17rmQDCfQJv31zoE' +
+      'gFWBV1rUvw44DCwFYUnIweLmTHhZUCdmVGrxmAH4ncZ0NT+3o9PYewLIeR+YdgdhJzB2AmFnADsBmFCp' +
+      'mVreUwfcyRbrwHgZhJcZWEfgFxnWEw43LEll9n7V0+g+FR+zAPu0PzQtdaAiBxTgiuzSwuqAvxxQgP3V' +
+      'H5qNOlCRAwpwRXZpYXXAXw4owP7qD81GHajIAQW4Iru0sDrgLwcUYH/1h2ajDlTkgAJckV1aWB3wlwMK' +
+      'sL/6Q7NRBypyQAGuyC4trA74ywEF2F/9odmoAxU5oABXZJcWVgf85YAC7K/+0GzUgYocUIArsksLqwP+' +
+      'ckAB9ld/aDbqQEUOKMAV2aWF1QF/OaAA+6s/NBt1oCIHFOCK7NLC6oC/HFCA/dUfmo06UJEDCnBFdmlh' +
+      'dcBfDvw/16BPpQnyotYAAAAASUVORK5CYII='
+    const link = document.createElement('link')
+    link.rel = 'icon'
+    link.href = ICON
+    document.head.appendChild(link)
+  </script>
+</body>
+
+</html>
